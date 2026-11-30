@@ -1,6 +1,6 @@
 .PHONY: help serve-local serve-preview serve-prod build-preview build-prod clean docker-local docker-preview docker-prod backfill backfill-dry-run ai-cleanup ai-cleanup-dry-run sanitize sanitize-dry-run
 
-JEKYLL?=bundle exec jekyll
+JEKYLL?=./scripts/jekyll
 PYTHON?=.venv/bin/python
 PORT?=4040
 HOST?=0.0.0.0
@@ -39,13 +39,13 @@ clean:
 # Override PORT if needed: make docker-local PORT=4100
 
 docker-local:
-	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site bundle exec jekyll serve --config _config.yml,_config_local.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
+	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site ./scripts/jekyll serve --config _config.yml,_config_local.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
 
 docker-preview:
-	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site bundle exec jekyll serve --config _config.yml,_config_preview.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
+	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site ./scripts/jekyll serve --config _config.yml,_config_preview.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
 
 docker-prod:
-	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site bundle exec jekyll serve --config _config.yml,_config_prod.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
+	docker run --rm -it -p $(PORT):4000 -v "$(PWD)":/site smartdrivingcar-site ./scripts/jekyll serve --config _config.yml,_config_prod.yml --host 0.0.0.0 --port 4000 --livereload --force_polling
 
 # Backfill old newsletters from Listserv GETPOST wrapper emails
 backfill:

@@ -141,3 +141,9 @@ Build only:
 make build-preview
 make build-prod
 ```
+
+For native builds, install Ruby 3.3.10, install Bundler 4.0.23 with
+`gem install bundler -v 4.0.23`, and run `bundle install` first. Run
+`bundle exec ruby tests/test_email_edition.rb` for the email edition renderer
+tests. The Make and Docker targets use `./scripts/jekyll` to load the renderer
+for both previews and production builds.

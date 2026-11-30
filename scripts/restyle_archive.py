@@ -353,7 +353,8 @@ def check_archive_site(root: Path, site: Path, *, repair_routes: bool = False) -
     pages = site_documents(site)
     count = 0
     for source in sorted((root / "_newsletters").rglob("index.md")):
-        metadata = yaml.safe_load(source.read_text().split("---", 2)[1])
+        _, frontmatter, source_html = source.read_text().split("---", 2)
+        metadata = yaml.safe_load(frontmatter)
         permalink = metadata["permalink"]
         expected = route_path(site, permalink)
         actual = pages.get(permalink)
@@ -379,7 +380,11 @@ def check_archive_site(root: Path, site: Path, *, repair_routes: bool = False) -
         fingerprint = metadata.get("presentation_text_sha256")
         if fingerprint and fingerprint != text_fingerprint(body):
             raise ValueError("Compiled newsletter changed authored prose")
-        for anchor in soup.select(".newsletter-contents a[href]"):
+        if metadata.get("parser_version") == 2:
+            if header.name != "h1" or len(soup.find_all("h1")) != 1:
+                raise ValueError("Email edition is missing its primary heading")
+            check_email_edition(soup, body, source_html)
+        for anchor in soup.select(".newsletter-contents a[href], .email-edition-contents a[href]"):
             target = str(anchor["href"]).removeprefix("#")
             if not body.find(id=target):
                 raise ValueError("Newsletter contents link is broken")
@@ -393,6 +398,29 @@ def check_archive_site(root: Path, site: Path, *, repair_routes: bool = False) -
         raise ValueError("No compiled newsletters checked")
     print(f"PASS: all {count} compiled newsletters verified")
     return count
+
+
+def check_email_edition(soup: BeautifulSoup, body: Tag, source_html: str) -> None:
+    if "email-edition-body" not in (body.get("class") or ""):
+        raise ValueError("Email edition renderer did not run")
+    original = BeautifulSoup(source_html, "html.parser").select_one(".email-newsletter")
+    if original is None:
+        raise ValueError("Email edition has no source body")
+    authored = BeautifulSoup(str(body), "html.parser")
+    for label in authored.select(".email-original-header > summary"):
+        label.decompose()
+    if visible_text(authored) != visible_text(original):
+        raise ValueError("Email edition changed authored prose")
+    if [a["href"] for a in authored.select("a[href]")] != [
+        a["href"] for a in original.select("a[href]")
+    ]:
+        raise ValueError("Email edition changed authored links")
+
+    headings = [str(heading["id"]) for heading in body.select("h2.newsletter-article-title[id]")]
+    contents = [str(a["href"]) for a in soup.select(".email-edition-contents a[href]")]
+    expected = ["#" + heading for heading in headings] if len(headings) >= 2 else []
+    if len(set(headings)) != len(headings) or contents != expected:
+        raise ValueError("Email edition contents do not match article headings")
 
 
 def main() -> None:
