@@ -40,6 +40,22 @@ def test_archive_navigation_has_no_duplicate_browse_disclosure(path):
     assert soup.select_one(".archive-sidebar nav a[href]")
 
 
+def test_main_archive_uses_the_newsletter_design_with_native_issue_links():
+    path = ARCHIVE_TEMPLATES[0]
+    page = template_dom(path)
+    archive = page.select_one(".email-edition.archive-index")
+    assert archive["aria-labelledby"] == archive.h1["id"]
+    assert "newsletter_index: true" in path.read_text()
+    issues = archive.select_one(".archive-sidebar").find_next_sibling("section")
+    row = issues.select_one(".archive-issue-list li a[href]")
+    assert "issue.permalink | default: issue.url | relative_url" in row["href"]
+    assert row.select_one(".archive-issue-title")
+    assert row.select_one("time[datetime]")
+    assert archive.select_one(".archive-subscription[href]")["href"] == (
+        "https://kornhauser.princeton.edu/newsletter"
+    )
+
+
 def built_archive():
     links = '<h3>Browse by Year</h3><ul><li><a href="/newsletter/2026/">2026</a></li></ul>'
     return (

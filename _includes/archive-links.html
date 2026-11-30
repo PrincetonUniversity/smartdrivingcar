@@ -1,5 +1,9 @@
 {% assign archive_issues = site.newsletters | sort: 'date' | reverse %}
+{% if page.newsletter_index %}
+<h2>Browse by Year</h2>
+{% else %}
 <h3>Browse by Year</h3>
+{% endif %}
 <ul class="archive-link-list">
 {% assign archive_years_seen = "" %}
 {% for archive_issue in archive_issues %}
