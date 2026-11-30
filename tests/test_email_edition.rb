@@ -106,10 +106,70 @@ class EmailEditionTest < Minitest::Test
     assert_equal 2, group.css("h2").length
     assert_match(/An episode about mobility/, group.text)
     assert_match(/A second episode/, group.text)
-    assert_equal ["0:00", "1:35", "SmartDrivingCars ZoomCasts"], group.css("a").map(&:text)
+    assert_equal ["0:00", "1:35", "SmartDrivingCars ZoomCasts", "Book Now"], group.css("a").map(&:text)
     assert_match(/1:35 Interview.*Q&A/m, group.text)
-    assert_equal "Book Now", group.xpath("following-sibling::*[normalize-space() != ''][1]").first.text
+    assert_equal "An unrelated article", group.xpath("following-sibling::*[normalize-space() != ''][1]").first.text
     assert_equal 1, page.css(".email-podcast-group").length
+  end
+
+  def test_automated_trucks_zoomcast_contains_the_episode_summary_and_chapters
+    path = File.expand_path("../_newsletters/14.8-AutomatedTrucks-4.17.26/index.md", __dir__)
+    source = File.read(path).split("---", 3).last
+    page = Nokogiri::HTML5.fragment(Object.new.extend(EmailEdition).render_email_edition(source))
+    group = page.at_css(".email-podcast-group")
+    assert_includes group.text, "In this edition, Aurora"
+    assert_equal 11, group.css("ul li").length
+    assert_equal ["SmartDrivingCars ZoomCasts", "Book Now"], group.css("a").map { |link|
+      link.text.gsub(/[[:space:]]+/, " ").strip
+    }.last(2)
+    assert_match(/2026\s+Automated transportation Symposium/, group.next_element.text)
+  end
+
+  def test_an_unrelated_list_and_booking_link_stay_outside_the_podcast_group
+    page = render(<<~HTML)
+      <p><b>SmartDrivingCars ZoomCast 411 / Podcasts 411</b></p>
+      <p>F. Fishkin, April 17, "Listen to this episode."</p>
+      <p>Upcoming events and workshops.</p>
+      <ul><li><a href="https://example.org/event">Upcoming conference</a></li></ul>
+      <p><a href="https://example.org/event">Book Now</a></p>
+    HTML
+    group = page.at_css(".email-podcast-group")
+    assert_nil group.at_css("ul")
+    assert_equal "Upcoming events and workshops.", group.next_element.text
+    refute_includes group.text, "Book Now"
+  end
+
+  def test_only_the_current_episodes_chapters_are_grouped_from_a_combined_list
+    page = render(<<~HTML)
+      <p><b>SmartDrivingCars ZoomCast 406</b></p>
+      <p>A recap of the current episode.</p>
+      <ul>
+        <li><a href="https://example.org/current">0:00</a> Intro</li>
+        <li><a href="https://example.org/current?t=45">0:45</a> Current discussion</li>
+        <li><a href="https://example.org/older">0:00</a> Previous episode</li>
+      </ul>
+      <p><a href="https://example.org/archive">SmartDrivingCars ZoomCasts</a></p>
+    HTML
+    group = page.at_css(".email-podcast-group")
+    assert_includes group.text, "A recap of the current episode."
+    assert_equal 2, group.css("ul li").length
+    outside = group.next_element
+    assert_equal ["0:00 Previous episode"], outside.css("li").map(&:text)
+    assert_equal "SmartDrivingCars ZoomCasts", outside.next_element.text
+  end
+
+  def test_splitting_numbered_chapters_preserves_the_remaining_list_numbering
+    page = render(<<~HTML)
+      <p><b>SmartDrivingCars ZoomCast 406</b></p>
+      <ol start="4">
+        <li>0:00 Intro</li>
+        <li value="8">0:45 Current discussion</li>
+        <li>0:00 Previous episode</li>
+      </ol>
+    HTML
+    group = page.at_css(".email-podcast-group")
+    assert_equal "4", group.at_css("ol")["start"]
+    assert_equal "9", group.next_element["start"]
   end
 
   def test_archive_uses_shared_contents_and_preserves_legacy_anchors
