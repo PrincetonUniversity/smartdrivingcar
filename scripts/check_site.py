@@ -38,6 +38,14 @@ def check_archive_navigation(root: Path = Path("_site")) -> int:
         raise ValueError("Archive indexes are missing")
     for page in pages:
         soup = BeautifulSoup(page.read_text(), "html.parser")
+        if (
+            not soup.select_one(
+                "body.email-edition-page .email-edition.archive-index h1#archive-title"
+            )
+            or len(soup.find_all("h1")) != 1
+            or not soup.select_one('link[rel="stylesheet"][href$="/assets/css/email-edition.css"]')
+        ):
+            raise ValueError("Archive page does not use the shared newsletter layout")
         # Model the common cosmetic newsletter-signup filter in addition to
         # checking the rendered HTML, so navigation cannot adopt its selectors.
         for blocked in soup.select(".newsletter-sidebar, #newsletter-sidebar"):
