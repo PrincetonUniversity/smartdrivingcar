@@ -2,8 +2,9 @@ require "minitest/autorun"
 require_relative "../_plugins/email_edition"
 
 class EmailEditionTest < Minitest::Test
-  def render(source)
-    input = '<div class="email-newsletter"><div>' + source + "</div></div>"
+  def render(source, archived: false, contents: "")
+    classes = archived ? "email-newsletter newsletter-archive-edition" : "email-newsletter"
+    input = contents + %(<div class="#{classes}"><div>) + source + "</div></div>"
     output = Object.new.extend(EmailEdition).render_email_edition(input)
     page = Nokogiri::HTML5.fragment(output)
     body = page.at_css(".email-newsletter").dup
@@ -73,5 +74,59 @@ class EmailEditionTest < Minitest::Test
     assert_equal ["SmartDrivingCars ZoomCast 420 / PodCasts 420: Waymo & Toyota", "Another article"],
       page.css(".email-edition-contents a").map(&:text)
     assert_equal "https://example.org/video", page.at_css("h2 .email-bare-link")["href"]
+  end
+
+  def test_heading_trims_whitespace_before_title_and_after_source_label
+    page = render(<<~HTML)
+      <h3 class="newsletter-article-title"><b>&nbsp;<span class="newsletter-image-alt">Electrek</span>&nbsp;</b><a href="https://example.org/"><em>&nbsp; Tesla FSD v15</em></a></h3>
+      <h3 class="newsletter-article-title"><a href="https://example.org/"><b>&nbsp; Another&nbsp;article</b></a></h3>
+    HTML
+    first, second = page.css("h2")
+    assert_equal "ElectrekTesla FSD v15", first.text
+    assert_equal "Tesla FSD v15", first.at_css("a em").text
+    assert_equal "Another\u00a0article", second.text
+  end
+
+  def test_related_zoomcasts_share_one_group_without_absorbing_other_content
+    page = render(<<~HTML)
+      <p><b>SmartDrivingCars ZoomCast 422 / PodCasts 422: with guest Michael Sena</b></p>
+      <p>F. Fishkin, Nov. 24, "An episode about mobility."</p>
+      <p><a href="https://example.org/chapters">0:00</a> Intro</p>
+      <p><b>SmartDrivingCars ZoomCast 421 / PodCasts 421: with guest Eliot Daley</b></p>
+      <div>F. Fishkin, Nov. 24, "A second episode."</div>
+      <div><span><a href="https://example.org/last-chapter">1:35</a></span> Interview <br> Q&amp;A</div>
+      <br>
+      <p><a href="https://www.youtube.com/playlist?list=example">SmartDrivingCars ZoomCasts</a></p>
+      <p><a href="https://example.org/event">Book Now</a></p>
+      <h3 class="newsletter-article-title">An unrelated article</h3>
+      <p>The editor mentioned SmartDrivingCars ZoomCast 421 in this unrelated article.</p>
+    HTML
+    group = page.at_css(".email-podcast-group")
+    refute_nil group
+    assert_equal 2, group.css("h2").length
+    assert_match(/An episode about mobility/, group.text)
+    assert_match(/A second episode/, group.text)
+    assert_equal ["0:00", "1:35", "SmartDrivingCars ZoomCasts"], group.css("a").map(&:text)
+    assert_match(/1:35 Interview.*Q&A/m, group.text)
+    assert_equal "Book Now", group.xpath("following-sibling::*[normalize-space() != ''][1]").first.text
+    assert_equal 1, page.css(".email-podcast-group").length
+  end
+
+  def test_archive_uses_shared_contents_and_preserves_legacy_anchors
+    contents = '<nav class="newsletter-contents"><a href="#old">Old headline</a></nav>'
+    page = render(<<~HTML, archived: true, contents: contents)
+      <h3 id="old" class="newsletter-article-title">Old headline</h3>
+      <h4 id="subheading">&nbsp;A source subheading</h4>
+      <p class="newsletter-commentary">Author commentary.</p>
+      <p><a href="https://example.org/">SmartDrivingCars ZoomCast Episode 256</a></p>
+      <p>Fred Fishkin, Feb. 18, "A podcast episode."</p>
+    HTML
+    assert_nil page.at_css(".newsletter-contents")
+    assert_equal "h2", page.at_css("#old").name
+    assert_equal "h3", page.at_css("#subheading").name
+    assert_equal ["#old", "#subheading", "#article-smartdrivingcars-zoomcast-episode-256"],
+      page.css(".email-edition-contents a").map { |link| link["href"] }
+    assert_equal "Author commentary.", page.at_css(".email-editor-note").text
+    assert_match(/A podcast episode/, page.at_css(".email-podcast-group").text)
   end
 end

@@ -221,7 +221,8 @@ def test_compiled_archive_route_is_repaired_and_prose_is_verified(tmp_path):
     original.parent.mkdir(parents=True)
     original.write_text(
         '<meta name="newsletter-permalink" content="/title...-date/">'
-        '<h2 id="issue-title">Original title</h2>' + body
+        '<h1 id="issue-title">Original title</h1>'
+        + body.replace("email-newsletter", "email-newsletter email-edition-body")
     )
     with pytest.raises(ValueError, match="preserve.*route"):
         check_archive_site(tmp_path, site)
@@ -241,6 +242,7 @@ def test_compiled_archive_route_is_repaired_and_prose_is_verified(tmp_path):
         ("renderer", "renderer did not run"),
         ("text", "authored prose"),
         ("link", "authored links"),
+        ("anchor", "lost a source anchor"),
         ("contents", "contents do not match"),
     ],
 )
@@ -249,16 +251,16 @@ def test_email_edition_preserves_original_body_and_links(defect, reason):
 
     original = (
         '<div class="email-newsletter"><p>Original issue header</p>'
-        '<h3><a href="https://example.org">First article</a></h3><h3>Second article</h3></div>'
+        '<h3 id="first"><a href="https://example.org">First article</a></h3><h4>Second article</h4></div>'
     )
     compiled = BeautifulSoup(
         '<details class="email-edition-contents"><summary>In this issue</summary>'
         '<a href="#first">First article</a><a href="#second">Second article</a></details>'
         '<div class="email-newsletter email-edition-body"><details class="email-original-header">'
         "<summary>Original email header</summary><p>Original issue header</p></details>"
-        '<h2 class="newsletter-article-title" id="first">'
+        '<h2 class="newsletter-article-title" id="first" tabindex="-1">'
         '<a href="https://example.org">First article</a></h2>'
-        '<h2 class="newsletter-article-title" id="second">Second article</h2></div>',
+        '<h3 id="second" tabindex="-1">Second article</h3></div>',
         "html.parser",
     )
     body = compiled.select_one(".email-newsletter")
@@ -268,6 +270,8 @@ def test_email_edition_preserves_original_body_and_links(defect, reason):
         body.p.string = "Different header"
     elif defect == "link":
         body.a["href"] = "https://example.com"
+    elif defect == "anchor":
+        body.h2["id"] = "replacement"
     elif defect == "contents":
         compiled.a["href"] = "#second"
     if reason:
