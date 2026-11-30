@@ -359,10 +359,20 @@ main#content > .archive-index > .archive-index-header {
   font-size: 1.2rem;
 }
 
+.archive-index .archive-navigation h2:not(:first-child) {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dbe3e8;
+}
+
 .archive-index .archive-link-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .375rem;
+}
+
+.archive-index .archive-month-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .archive-index .archive-link-list li {
@@ -379,7 +389,8 @@ main#content > .archive-index > .archive-index-header {
 }
 
 .archive-index .archive-link-list a:hover,
-.archive-index .archive-link-list a:focus-visible {
+.archive-index .archive-link-list a:focus-visible,
+.archive-index .archive-link-list a[aria-current="page"] {
   background: #fff;
 }
 
@@ -391,6 +402,10 @@ main#content > .archive-index > .archive-index-header {
 
   .archive-index .archive-link-list {
     grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr));
+  }
+
+  .archive-index .archive-month-links {
+    grid-template-columns: repeat(auto-fit, minmax(5.1rem, 1fr));
   }
 }
 

@@ -1,23 +1,18 @@
-{% assign archive_issues = site.newsletters | sort: 'date' | reverse %}
-{% if page.newsletter_index %}
 <h2>Browse by Year</h2>
-{% else %}
-<h3>Browse by Year</h3>
-{% endif %}
 <ul class="archive-link-list">
 {% assign archive_years_seen = "" %}
 {% for archive_issue in archive_issues %}
   {% assign archive_year = archive_issue.date | date: '%Y' %}
   {% unless archive_years_seen contains archive_year %}
     {% assign archive_years_seen = archive_years_seen | append: archive_year | append: "," %}
-  <li><a href="{{ '/newsletter/' | append: archive_year | append: '/' | relative_url }}">{{ archive_year }}</a></li>
+  <li><a href="{{ '/newsletter/' | append: archive_year | append: '/' | relative_url }}"{% if archive_year == page.year and page.month == nil %} aria-current="page"{% endif %}>{{ archive_year }}</a></li>
   {% endunless %}
 {% endfor %}
 </ul>
 
 {% if page.year and page.month == nil %}
-<h3>Browse by Month</h3>
-<ul class="archive-link-list">
+<h2>Browse by Month</h2>
+<ul class="archive-link-list archive-month-links">
 {% assign archive_months_seen = "" %}
 {% for archive_issue in archive_issues %}
   {% assign archive_year = archive_issue.date | date: '%Y' %}

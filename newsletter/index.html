@@ -1,42 +1,6 @@
 ---
-layout: default
+layout: newsletter-archive
 title: Newsletter Archive
 permalink: /newsletter/
-newsletter_index: true
+archive_title: SmartDrivingCars Newsletter
 ---
-
-<article class="email-edition archive-index" aria-labelledby="archive-title">
-  <header class="issue-header archive-index-header">
-    <h1 id="archive-title">SmartDrivingCars Newsletter</h1>
-    <a class="archive-subscription" href="https://kornhauser.princeton.edu/newsletter">Manage subscription</a>
-  </header>
-
-  <div class="archive-layout">
-    <aside class="archive-sidebar">
-      <nav class="archive-navigation" aria-label="Newsletter archive navigation">
-        {% include archive-links.html %}
-      </nav>
-    </aside>
-
-    <section class="archive-issues" aria-labelledby="recent-issues">
-      <h2 id="recent-issues">Issues</h2>
-      <ul class="archive-issue-list">
-      {% assign issues = site.newsletters | sort: 'date' | reverse %}
-      {% for issue in issues %}
-        {% assign issue_title = issue.presentation_title | default: issue.display_name | default: issue.title | append: '' %}
-        {% assign issue_date = issue.date | date: '%Y-%m-%d' %}
-        <li>
-          <a href="{{ issue.permalink | default: issue.url | relative_url | escape }}">
-            {% if issue_title == issue_date %}
-            <time class="archive-issue-title" datetime="{{ issue_date }}">{{ issue.date | date: '%B %-d, %Y' }}</time>
-            {% else %}
-            <span class="archive-issue-title">{{ issue_title | escape }}</span>
-            <time class="archive-issue-date" datetime="{{ issue_date }}">{{ issue.date | date: '%B %-d, %Y' }}</time>
-            {% endif %}
-          </a>
-        </li>
-      {% endfor %}
-      </ul>
-    </section>
-  </div>
-</article>

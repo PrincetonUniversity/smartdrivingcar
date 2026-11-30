@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% assign newsletter_design = false -%}
-{% if page.layout == 'newsletter' or page.newsletter_index -%}
+{% if page.layout == 'newsletter' or page.layout == 'newsletter-archive' -%}
   {% assign newsletter_design = true -%}
 {% endif -%}
 <html lang="en">

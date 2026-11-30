@@ -2,39 +2,52 @@
 layout: default
 ---
 
-<h1>{{ page.title }}</h1>
-
-<div class="archive-layout">
-  <section class="archive-issues" aria-label="Newsletter issues">
-    <p><a href="/newsletter/">&larr; All Newsletters</a>{% if page.year and page.month %} | <a href="/newsletter/{{ page.year }}/">{{ page.year }}</a>{% endif %}</p>
-
-    <ul class="archive-issue-list">
-    {% assign issues = site.newsletters | sort: 'date' | reverse %}
-    {% for issue in issues %}
-      {% assign issue_year = issue.date | date: '%Y' %}
-      {% assign issue_month = issue.date | date: '%m' %}
-      {% if page.year and page.month %}
-        {% if issue_year == page.year and issue_month == page.month %}
-      <li>
-        <a href="{{ issue.url }}"><time datetime="{{ issue.date | date_to_xmlschema }}">{{ issue.date | date: '%B %-d, %Y' }}</time> – {% if issue.display_name %}{{ issue.display_name }}{% else %}{{ issue.title }}{% endif %}</a>
-      </li>
-        {% endif %}
-      {% elsif page.year %}
-        {% if issue_year == page.year %}
-      <li>
-        <a href="{{ issue.url }}"><time datetime="{{ issue.date | date_to_xmlschema }}">{{ issue.date | date: '%B %-d, %Y' }}</time> – {% if issue.display_name %}{{ issue.display_name }}{% else %}{{ issue.title }}{% endif %}</a>
-      </li>
-        {% endif %}
+{% assign archive_issues = site.newsletters | sort: 'date' | reverse %}
+<article class="email-edition archive-index" aria-labelledby="archive-title">
+  <header class="issue-header archive-index-header">
+    <h1 id="archive-title">{{ page.archive_title | default: page.title | escape }}</h1>
+    {% if page.year %}
+    <nav class="email-edition-meta" aria-label="Archive breadcrumbs">
+      <a href="{{ '/newsletter/' | relative_url }}">&larr; All newsletters</a>
+      {% if page.month %}
+      <a href="{{ '/newsletter/' | append: page.year | append: '/' | relative_url }}">{{ page.year }} newsletters</a>
       {% endif %}
-    {% endfor %}
-    </ul>
-  </section>
-
-  <aside class="archive-sidebar">
-    <nav class="archive-navigation" aria-label="Newsletter archive navigation">
-      {% include archive-links.html %}
     </nav>
-  </aside>
-</div>
+    {% else %}
+    <a class="archive-subscription" href="https://kornhauser.princeton.edu/newsletter">Manage subscription</a>
+    {% endif %}
+  </header>
 
-{{ content }}
+  <div class="archive-layout">
+    <aside class="archive-sidebar">
+      <nav class="archive-navigation" aria-label="Newsletter archive navigation">
+        {% include archive-links.html %}
+      </nav>
+    </aside>
+
+    <section class="archive-issues" aria-labelledby="recent-issues">
+      <h2 id="recent-issues">Issues</h2>
+      <ul class="archive-issue-list">
+      {% for issue in archive_issues %}
+        {% assign issue_year = issue.date | date: '%Y' %}
+        {% assign issue_month = issue.date | date: '%m' %}
+        {% if page.year and issue_year != page.year %}{% continue %}{% endif %}
+        {% if page.month and issue_month != page.month %}{% continue %}{% endif %}
+        {% assign issue_title = issue.presentation_title | default: issue.display_name | default: issue.title | append: '' %}
+        {% assign issue_date = issue.date | date: '%Y-%m-%d' %}
+        <li>
+          <a href="{{ issue.permalink | default: issue.url | relative_url | escape }}">
+            {% if issue_title == issue_date %}
+            <time class="archive-issue-title" datetime="{{ issue_date }}">{{ issue.date | date: '%B %-d, %Y' }}</time>
+            {% else %}
+            <span class="archive-issue-title">{{ issue_title | escape }}</span>
+            <time class="archive-issue-date" datetime="{{ issue_date }}">{{ issue.date | date: '%B %-d, %Y' }}</time>
+            {% endif %}
+          </a>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+  </div>
+  {{ content }}
+</article>
