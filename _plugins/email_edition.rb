@@ -14,10 +14,12 @@ module EmailEdition
   PODCAST_BRAND = /\ASmart\s*Driving\s*Cars\s*/i
   PODCAST_EPISODE = /#{PODCAST_BRAND}(?:zoom[ -]?cast|pod[ -]?cast)s?\s*(?:episode\s*)?#?\s*\d/i
   PODCAST_INDEX = /#{PODCAST_BRAND}zoom[ -]?casts\z/i
-  PODCAST_DETAIL = /\A(?:F\.?\s+Fishkin\b|Fred Fishkin\b|Zoom[ -]?Cast\s+Episode\s+\d)/i
-  TIMESTAMP = /\A\d{1,2}:\d{2}\b/
+  PODCAST_DETAIL = /\A(?:F\.?\s+Fishkin\b|Fred Fishkin\b|(?:Zoom[ -]?Cast|Pod[ -]?Casts?)\s+(?:Episode\s+)?\d|Smart\s*Driving\s*Cars\s+Episode\s+\d)/i
+  TIMESTAMP = /\A(?:\d{1,2}:)?\d{1,2}:\d{2}\b/
   PODCAST_BLOCK = /\A(?:p|h[2-6])\z/
   INLINE_CHAPTER = %w[a span br b strong em i u].freeze
+  YOUTUBE_PLAYLIST = %r{\Ahttps?://(?:www\.)?youtube\.com/playlist\?}i
+  YOUTUBE_VIDEO = %r{\Ahttps?://(?:www\.)?youtube\.com/watch\?}i
 
   def render_email_edition(html)
     fragment = Nokogiri::HTML5.fragment(html)
@@ -202,21 +204,27 @@ module EmailEdition
       group.add_child(start.unlink)
       following = flow.drop(index + 1)
       pending = []
+      previous = normalized_text(start.text)
       while (block = following.shift)
         text = normalized_text(block.text)
-        if text.empty? && (block.text? || block.name == "br" ||
-          (PODCAST_BLOCK.match?(block.name) && block.element_children.empty?))
+        if podcast_spacer?(block, text)
           pending << block
           next
         elsif (block.text? && PODCAST_DETAIL.match?(text)) || chapter_link?(block, text)
           pending << wrap_podcast_text(block, following)
-        elsif PODCAST_BLOCK.match?(block.name) && (podcast_episode?(block) || podcast_detail?(block, text))
+        elsif (chapters = chapter_items(block)).any?
+          episode_list = take_chapters(block, chapters)
+          pending << episode_list
+          # A timestamp reset or a different kind of list item ends the episode.
+          following.clear unless episode_list == block
+        elsif podcast_member?(block, text, previous, following)
           pending << block
         else
           break
         end
         pending.each { |member| group.add_child(member.unlink) }
         pending.clear
+        previous = text
       end
     end
   end
@@ -231,6 +239,78 @@ module EmailEdition
 
   def chapter_link?(block, text)
     TIMESTAMP.match?(text) && (block.name == "a" || (block.name == "span" && block.at_css("a")))
+  end
+
+  def chapter_items(list)
+    return [] unless %w[ul ol].include?(list.name)
+
+    previous = -1
+    list.element_children.take_while do |item|
+      next false unless item.name == "li"
+
+      timestamp = TIMESTAMP.match(normalized_text(item.text).delete_prefix("["))
+      next false unless timestamp
+
+      seconds = timestamp[0].split(":").reduce(0) { |elapsed, part| 60 * elapsed + part.to_i }
+      next false if seconds <= previous
+
+      previous = seconds
+      true
+    end
+  end
+
+  def take_chapters(list, items)
+    return list if items.last == list.element_children.last
+
+    chapters = list.dup(2)
+    chapters.remove_attribute("id")
+    if list.name == "ol"
+      step = list.has_attribute?("reversed") ? -1 : 1
+      first_number = Integer(list["start"], exception: false) || (step == -1 ? list.element_children.length : 1)
+      chapters["start"] = first_number.to_s
+      next_number = items.reduce(first_number) do |number, item|
+        (Integer(item["value"], exception: false) || number) + step
+      end
+      list["start"] = next_number.to_s
+    end
+    while (node = list.child)
+      chapters.add_child(node.unlink)
+      break if node == items.last
+    end
+    chapters
+  end
+
+  def podcast_member?(block, text, previous, following)
+    return false unless PODCAST_BLOCK.match?(block.name)
+
+    podcast_episode?(block) || podcast_detail?(block, text) ||
+      (PODCAST_INDEX.match?(previous) && block.name == "p" &&
+        text.casecmp?("Book Now") && block.at_css("a[href]")) ||
+      podcast_intro?(block, following)
+  end
+
+  def podcast_spacer?(block, text)
+    return false unless text.empty?
+    return true if block.text? || block.name == "br"
+    return false unless PODCAST_BLOCK.match?(block.name)
+
+    block.element_children.all? do |child|
+      child.name == "a" && (YOUTUBE_PLAYLIST.match?(child["href"]) || YOUTUBE_VIDEO.match?(child["href"]))
+    end
+  end
+
+  def podcast_intro?(block, following)
+    return false unless block.name == "p" &&
+      (block.classes & %w[newsletter-intro newsletter-commentary email-editor-note]).empty?
+
+    # An unmarked description belongs to the episode when its next substantive
+    # block contains chapters or the ZoomCast archive link.
+    next_block = following.find { |node| !podcast_spacer?(node, normalized_text(node.text)) }
+    return false unless next_block
+
+    text = normalized_text(next_block.text)
+    chapter_items(next_block).any? || chapter_link?(next_block, text) ||
+      (PODCAST_BLOCK.match?(next_block.name) && (TIMESTAMP.match?(text) || PODCAST_INDEX.match?(text)))
   end
 
   def wrap_podcast_text(first, following)
@@ -248,8 +328,7 @@ module EmailEdition
     return true if PODCAST_DETAIL.match?(text) || PODCAST_INDEX.match?(text) || TIMESTAMP.match?(text)
 
     link = block.at_css("a")
-    link && text == normalized_text(link.text) &&
-      text.match?(%r{\Ahttps?://(?:www\.)?youtube\.com/playlist\?}i)
+    link && text == normalized_text(link.text) && YOUTUBE_PLAYLIST.match?(text)
   end
 
   def format_commentary(paragraph)
