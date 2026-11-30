@@ -25,3 +25,29 @@ jobs:
           az bicep install --version v0.43.8
           az bicep build --file azure/connector/main.bicep --outfile /tmp/sdc-connector.json
           az bicep build --file azure/connector/foundation.bicep --outfile /tmp/sdc-foundation.json
+  email-editions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1
+        with:
+          ruby-version: '3.3.10'
+          bundler-cache: true
+      - name: Check renderer syntax and test email presentation
+        run: |
+          bundle exec ruby -c _plugins/email_edition.rb
+          bundle exec ruby tests/test_email_edition.rb
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.9'
+      - name: Build and verify production issue pages
+        env:
+          JEKYLL_ENV: production
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.lock
+          ./scripts/jekyll build --config _config.yml,_config_prod.yml
+          .venv/bin/python scripts/restyle_archive.py --check-site _site --repair-routes

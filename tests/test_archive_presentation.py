@@ -235,6 +235,49 @@ def test_compiled_archive_route_is_repaired_and_prose_is_verified(tmp_path):
 
 
 @pytest.mark.parametrize(
+    ("defect", "reason"),
+    [
+        (None, None),
+        ("renderer", "renderer did not run"),
+        ("text", "authored prose"),
+        ("link", "authored links"),
+        ("contents", "contents do not match"),
+    ],
+)
+def test_email_edition_preserves_original_body_and_links(defect, reason):
+    from restyle_archive import check_email_edition
+
+    original = (
+        '<div class="email-newsletter"><p>Original issue header</p>'
+        '<h3><a href="https://example.org">First article</a></h3><h3>Second article</h3></div>'
+    )
+    compiled = BeautifulSoup(
+        '<details class="email-edition-contents"><summary>In this issue</summary>'
+        '<a href="#first">First article</a><a href="#second">Second article</a></details>'
+        '<div class="email-newsletter email-edition-body"><details class="email-original-header">'
+        "<summary>Original email header</summary><p>Original issue header</p></details>"
+        '<h2 class="newsletter-article-title" id="first">'
+        '<a href="https://example.org">First article</a></h2>'
+        '<h2 class="newsletter-article-title" id="second">Second article</h2></div>',
+        "html.parser",
+    )
+    body = compiled.select_one(".email-newsletter")
+    if defect == "renderer":
+        body["class"] = ["email-newsletter"]
+    elif defect == "text":
+        body.p.string = "Different header"
+    elif defect == "link":
+        body.a["href"] = "https://example.com"
+    elif defect == "contents":
+        compiled.a["href"] = "#second"
+    if reason:
+        with pytest.raises(ValueError, match=reason):
+            check_email_edition(compiled, body, original)
+    else:
+        check_email_edition(compiled, body, original)
+
+
+@pytest.mark.parametrize(
     "route",
     ["/../escape/", "/%2e%2e/escape/", "//evil.test/", "https://evil.test/", "/bad/?query=1"],
 )

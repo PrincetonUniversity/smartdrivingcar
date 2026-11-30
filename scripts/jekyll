@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
+project_root="$(cd "$(dirname "$0")/.." && pwd)"
+# Load our reviewed renderer while retaining the GitHub Pages safe-mode configuration.
+exec bundle exec ruby -r "$project_root/_plugins/email_edition" -S jekyll "$@"

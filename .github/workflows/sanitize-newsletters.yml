@@ -83,9 +83,9 @@ jobs:
         if: inputs.dry_run == false
         run: |
           if [ -f CNAME ]; then
-            bundle exec jekyll build --config _config.yml,_config_prod.yml
+            ./scripts/jekyll build --config _config.yml,_config_prod.yml
           else
-            bundle exec jekyll build --config _config.yml,_config_preview.yml
+            ./scripts/jekyll build --config _config.yml,_config_preview.yml
           fi
         env:
           JEKYLL_ENV: production
