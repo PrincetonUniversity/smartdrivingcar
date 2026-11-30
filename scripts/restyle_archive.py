@@ -380,17 +380,10 @@ def check_archive_site(root: Path, site: Path, *, repair_routes: bool = False) -
         fingerprint = metadata.get("presentation_text_sha256")
         if fingerprint and fingerprint != text_fingerprint(body):
             raise ValueError("Compiled newsletter changed authored prose")
-        if metadata.get("parser_version") == 2:
-            if header.name != "h1" or len(soup.find_all("h1")) != 1:
-                raise ValueError("Email edition is missing its primary heading")
-            check_email_edition(soup, body, source_html)
-        for anchor in soup.select(".newsletter-contents a[href], .email-edition-contents a[href]"):
-            target = str(anchor["href"]).removeprefix("#")
-            if not body.find(id=target):
-                raise ValueError("Newsletter contents link is broken")
-        if body.select("script,iframe,object,embed,[style],[onclick]") or (
-            metadata.get("presentation_version") and body.find(["h1", "h2"])
-        ):
+        if header.name != "h1" or len(soup.find_all("h1")) != 1:
+            raise ValueError("Email edition is missing its primary heading")
+        check_email_edition(soup, body, source_html)
+        if body.select("script,iframe,object,embed,[style],[onclick]"):
             raise ValueError("Newsletter contains unsafe or inconsistent presentation")
         count += 1
         print(f"PASS: compiled {source.parent.name}; route, prose and presentation verified")
@@ -416,10 +409,20 @@ def check_email_edition(soup: BeautifulSoup, body: Tag, source_html: str) -> Non
     ]:
         raise ValueError("Email edition changed authored links")
 
-    headings = [str(heading["id"]) for heading in body.select("h2.newsletter-article-title[id]")]
+    if {node["id"] for node in original.select("[id]")} - {
+        node["id"] for node in body.select("[id]")
+    }:
+        raise ValueError("Email edition lost a source anchor")
+    headings = [
+        str(heading["id"]) for heading in body.select(":is(h2, h3, h4, h5, h6)[tabindex='-1'][id]")
+    ]
     contents = [str(a["href"]) for a in soup.select(".email-edition-contents a[href]")]
     expected = ["#" + heading for heading in headings] if len(headings) >= 2 else []
-    if len(set(headings)) != len(headings) or contents != expected:
+    if (
+        len(set(headings)) != len(headings)
+        or contents != expected
+        or soup.select(".newsletter-contents")
+    ):
         raise ValueError("Email edition contents do not match article headings")
 
 

@@ -167,6 +167,37 @@ main#content > .email-edition > .issue-header {
   font: 600 .875rem/1.5 "Open Sans", Arial, sans-serif;
 }
 
+.email-edition .email-podcast-group {
+  margin: 1.75rem 0;
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border: 1px solid #dbe3e8;
+  border-radius: .375rem;
+  background: #f7f9fa;
+}
+
+.email-edition .email-podcast-group h2.newsletter-article-title {
+  margin: 1rem 0 .65rem;
+  padding-top: .9rem;
+  border-top: 1px solid #dbe3e8;
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+}
+
+.email-edition .email-podcast-group h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.email-edition .email-podcast-group h2:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.email-edition .email-podcast-group > :last-child {
+  margin-bottom: 0;
+}
+
 .email-edition .email-newsletter .email-editor-note {
   margin: 1.15rem 0;
   padding: .8rem 1.15rem;

@@ -4,9 +4,8 @@ layout: default
 <meta name="newsletter-permalink" content="{{ page.permalink | escape }}">
 {% if page.source_sha256 %}<meta name="newsletter-source" content="{{ page.source_sha256 | escape }}">{% endif %}
 {% assign reader_title = page.presentation_title | default: page.display_name | default: page.title %}
-<article class="newsletter-issue{% if page.parser_version == 2 %} email-edition{% endif %}" aria-labelledby="issue-title">
+<article class="newsletter-issue email-edition" aria-labelledby="issue-title">
   <header class="issue-header">
-    {% if page.parser_version == 2 %}
     <div class="email-edition-meta">
       <a href="{{ '/newsletter/' | relative_url }}">&larr; Newsletter archive</a>
       <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
@@ -22,41 +21,26 @@ layout: default
         {{ reader_title | escape }}
       {% endif %}
     </h1>
-    {% else %}
-    <h2 id="issue-title">{{ reader_title | escape }}</h2>
-    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time><a href="{{ '/newsletter/' | relative_url }}">Newsletter archive &rarr;</a></p>
-    {% endif %}
   </header>
   <div class="issue-body">
-      <div class="newsletter-main">
-        {% if page.parser_version == 2 %}
-          {{ content | render_email_edition }}
-        {% else %}
-          {{ content }}
-        {% endif %}
-      </div>
+    <div class="newsletter-main">
+      {{ content | render_email_edition }}
+    </div>
   </div>
-  {% if page.parser_version == 2 %}
   {% if page.previous or page.next %}
   <nav class="issue-pagination" aria-label="Issue navigation">
     {% if page.previous %}
-    <a class="prev" href="{{ page.previous.url | relative_url }}">
+    <a class="prev" href="{{ page.previous.url | relative_url | escape }}">
       <span>&larr; Previous issue</span>
       {{ page.previous.presentation_title | default: page.previous.display_name | default: page.previous.title | escape }}
     </a>
     {% endif %}
     {% if page.next %}
-    <a class="next" href="{{ page.next.url | relative_url }}">
+    <a class="next" href="{{ page.next.url | relative_url | escape }}">
       <span>Next issue &rarr;</span>
       {{ page.next.presentation_title | default: page.next.display_name | default: page.next.title | escape }}
     </a>
     {% endif %}
-  </nav>
-  {% endif %}
-  {% else %}
-  <nav class="issue-pagination" aria-label="Issue navigation">
-    {% if page.previous %}<a class="prev" href="{{ page.previous.url }}">&larr; {{ page.previous.title }}</a>{% endif %}
-    {% if page.next %}<a class="next" href="{{ page.next.url }}">{{ page.next.title }} &rarr;</a>{% endif %}
   </nav>
   {% endif %}
 </article>
