@@ -7,6 +7,7 @@ main#content > .email-edition > .issue-header {
 }
 
 main#content > .email-edition {
+  container-type: inline-size;
   --issue-ink: var(--ink);
   --issue-muted: #4b615c;
   --issue-link: var(--sign-green);
@@ -21,8 +22,10 @@ main#content > .email-edition {
 main#content > .email-edition > .issue-header {
   box-sizing: border-box;
   margin: 0 auto clamp(1.75rem, 4vw, 3rem);
-  padding: 2rem max(5%, (100% - 1080px) / 2) 4.5rem;
-  background: #fdf9ed url('../img/road.svg') center 34% / max(100%, 1250px) max(100%, 360px) no-repeat;
+  /* Crop around the same 1080px span as the archive until the sign reaches the edge. */
+  padding-block: 2rem 4.5rem;
+  padding-inline: calc((100% - 1080px) / 2);
+  background: #fdf9ed url('../img/road.svg') center 34% / 1920px max(100%, 360px) no-repeat;
   border: none;
 }
 
@@ -52,7 +55,7 @@ main#content > .email-edition > .issue-header {
 
 .email-edition .road-sign h1 {
   margin: 0;
-  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-size: 2.5rem;
   line-height: 1.12;
   letter-spacing: -.035em;
 }
@@ -419,11 +422,7 @@ main#content > .email-edition > .issue-body,
   color: #fff;
 }
 
-@media (max-width: 1050px) {
-  .email-edition .road-sign { width: min(52%, 25rem); }
-}
-
-@media (max-width: 930px) {
+@container (width < 1080px) {
   main#content > .email-edition > .issue-header {
     padding: 24px 4% 4px;
     background: none;
@@ -433,6 +432,7 @@ main#content > .email-edition > .issue-body,
     width: min(100%, 550px);
     padding: 1.2rem;
   }
+  .email-edition .road-sign h1 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); }
   .email-edition .road-sign::before,
   .email-edition .road-sign::after { content: none; }
 }
