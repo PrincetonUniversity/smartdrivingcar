@@ -57,3 +57,9 @@ def test_assistant_animation_is_independent_of_the_replayable_logo():
     assert "localStorage.getItem" in script and "localStorage.setItem" in script
     assert "prefers-reduced-motion: reduce" in script
     assert "sdc-logo-intro" not in script
+
+
+def test_footer_uses_the_site_build_year():
+    # A literal copyright year went stale across every page in the new year.
+    footer = Path("_includes/footer.html").read_text()
+    assert "Copyright &copy; {{ site.time | date: '%Y' }}" in footer
