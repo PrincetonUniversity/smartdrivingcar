@@ -28,3 +28,12 @@ def test_map_destinations_follow_the_players_without_a_slider():
         "https://summit.princeton.edu",
         "{{ '/newsletter/' | relative_url }}",
     ]
+
+
+def test_phone_layout_keeps_players_aligned_without_posts():
+    # A separate 370px override shrank the audio sign by 34px on a 1px viewport change.
+    css = Path("assets/css/home.css").read_text()
+    phone = css.split("@media (max-width: 600px)", 1)[1]
+    assert ".road-sign {" in phone and "width: 100%" in phone
+    assert ".road-sign::before, .road-sign::after { content: none; }" in phone
+    assert "max-width: 370px" not in css

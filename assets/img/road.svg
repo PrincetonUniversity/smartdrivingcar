@@ -8,16 +8,32 @@
     }
   </style>
   <defs>
-    <path id="fir" d="M-3 0v-14l-20 3 14-22-10 4 12-20-8 3 11-21-6 3L0-95 11-63l-7-4 12 22-9-4 13 22-11-6 15 23-21-4V0Z"/>
-    <g id="grove">
-      <use xlink:href="#fir" transform="translate(0 4) scale(.65)"/>
-      <use xlink:href="#fir" transform="translate(23 3) scale(.88)"/>
-      <use xlink:href="#fir" x="50"/>
-      <use xlink:href="#fir" transform="translate(72 4) scale(.52)"/>
-      <use xlink:href="#fir" transform="translate(89 0) scale(.7)"/>
+    <pattern id="windows" width="18" height="23" patternUnits="userSpaceOnUse">
+      <path fill="#fffbe7" opacity=".55" d="M4 3h9v13H4z"/>
+    </pattern>
+    <pattern id="glass" width="12" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#d3e2df" opacity=".6" d="M1 0h8v15H1z"/>
+    </pattern>
+    <g id="tower">
+      <path fill="#8fa8ae" d="M0 0v-192h10v-16h13v-18h5v18h28v16h14V0Z"/>
+      <path fill="#bccdca" d="M0-192h49V0H0z"/>
+      <path fill="url(#glass)" d="M0-186h49V0H0z"/>
     </g>
-    <g id="grass">
-      <path d="M0 0q-2-11-10-18 10 5 14 13l2-22 4 21 12-12-8 16 15-4-6 6Z"/>
+    <g id="offices">
+      <path d="M0 0v-150h96V0Z"/>
+      <path fill="#243d47" opacity=".24" d="M0 0v-150h21V0Z"/>
+      <path fill="url(#windows)" d="M23-140h68V0H23Z"/>
+      <path fill="#f5efe0" d="M0-150h96v4H0Z"/>
+    </g>
+    <g id="skyline">
+      <path fill="#c4d2d2" d="M0 0v-51h32v-46h24v-8h14v8h11v42h28v-85h40v71h16v-36h48v55h28v-66h13v-16h17v16h11v34h24v-11h29V0Z"/>
+      <path fill="#a2b9bd" d="M0 0v-32h22v-42h21v31h53v-16h23v32h29v-49h35v18h14v-25h15v-12h11v12h10v53h29v-32h55v24h22V0Z"/>
+      <path fill="#7c989f" d="M0 0v-22h54v-36h27v17h22v17h21v-20h18v23h43v-14h42v-15h23v33h33v-20h43V0Z"/>
+    </g>
+    <g id="lamp">
+      <path fill="none" stroke="#384f54" stroke-width="6" d="M0 0v-202q0-37 39-37h18"/>
+      <path fill="#384f54" d="M-7 0v-45h14V0ZM47-244h31l8 9H47Z"/>
+      <path fill="#ffbd59" d="M56-235h26l-4 5H60z"/>
     </g>
     <g id="marker">
       <path fill="#263930" d="M0 0v-32l3-3h5V0Z"/>
@@ -31,7 +47,7 @@
     </g>
   </defs>
 
-  <!-- Sun, streaks of cloud and receding ridgelines -->
+  <!-- Sun and streaks of cloud -->
   <path fill="#fdf9ed" d="M-240 0h1920v560H-240z"/>
   <circle class="wide" cx="693" cy="147" r="66" fill="#ff9d46"/>
   <ellipse class="narrow" cx="714" cy="167" rx="64" ry="34" fill="#ff9d46"/>
@@ -40,50 +56,60 @@
   <g stroke="#475951" stroke-width="3" fill="none" stroke-linecap="round">
     <path d="M613 65q10-1 15 6 5-10 14-11m-1-15q8 0 12 5 4-7 11-8m-56-9q7-1 12 5 3-7 10-9"/>
   </g>
-  <path fill="#d7decd" d="M-240 122 6 161l63-25 60 18 193-59 169 54 60-19 124 70 36-16 18 2 69-48 72 40 206-57 151 56 91-39 67 25 174-59 91 52v190H-240Z"/>
-  <path fill="#b7c9b5" d="M-240 203 24 147l85 36 70-15 216 72 126-62 39 10 43-18 104 49 93-47 48 4 127-25 133 56 159-30 208 46 205-59v200H-240Z"/>
-  <path fill="#96b29e" d="M-240 178Q10 177 149 236T480 191Q575 184 670 220L784 199 915 230l281-42 239 44 245-33v187H-240Z"/>
-  <g fill="#779884">
-    <use xlink:href="#grove" transform="translate(569 232) scale(.53)"/>
-    <use xlink:href="#grove" transform="translate(613 234) scale(.31)"/>
-    <use xlink:href="#grove" transform="translate(721 227) scale(.29)"/>
-    <use xlink:href="#grove" transform="translate(748 231) scale(.45)"/>
+  <!-- Distant towers leave the road visible at the horizon. -->
+  <use xlink:href="#skyline" transform="translate(534 224) scale(.76 .46)"/>
+  <use xlink:href="#tower" transform="translate(612 221) scale(.39 .46)"/>
+  <use xlink:href="#tower" transform="translate(749 221) scale(-.32 .42)"/>
+  <use xlink:href="#offices" fill="#65858e" transform="translate(580 224) scale(.49 .42)"/>
+  <use xlink:href="#offices" fill="#77959c" transform="translate(795 224) scale(-.56 .37)"/>
+  <path fill="#91a8aa" d="M-240 221h1920v205H-240Z"/>
+  <use xlink:href="#skyline" transform="translate(-102 277) scale(2 1.25)"/>
+  <use xlink:href="#skyline" transform="translate(1537 292) scale(-2.2 1.13)"/>
+
+  <!-- Street fronts and office blocks on either side of the approach -->
+  <use xlink:href="#tower" transform="translate(38 305) scale(1.24 1.06)"/>
+  <use xlink:href="#tower" transform="translate(1390 333) scale(-1.12 1.04)"/>
+  <use xlink:href="#tower" transform="translate(1502 370) scale(1.7 1.53)"/>
+  <use xlink:href="#tower" transform="translate(-182 355) scale(1.9 1.4)"/>
+  <g fill="#78969d">
+    <use xlink:href="#offices" transform="translate(101 340) scale(1.32 1.21)"/>
+    <use xlink:href="#offices" transform="translate(1349 366) scale(-1.34 1.17)"/>
+    <use xlink:href="#offices" transform="translate(-103 410) scale(1.75 1.5)"/>
+    <use xlink:href="#offices" transform="translate(1502 428) scale(-1.6 1.82)"/>
+  </g>
+  <g fill="#486972">
+    <use xlink:href="#offices" transform="translate(-246 427) scale(2.11 1.6)"/>
+    <use xlink:href="#offices" transform="translate(40 394) scale(1.6 .96)"/>
+    <use xlink:href="#offices" transform="translate(206 352) scale(1.6 .9)"/>
+    <use xlink:href="#offices" transform="translate(1195 382) scale(-1.6 .9)"/>
+    <use xlink:href="#offices" transform="translate(1380 436) scale(-1.6 .92)"/>
+    <use xlink:href="#offices" transform="translate(1702 450) scale(-2.09 1.5)"/>
   </g>
 
-  <!-- Meadows and roadside trees -->
-  <path fill="#e3e4bd" d="M-240 245Q69 184 396 223Q594 244 667 224Q744 207 1007 232T1680 199V560H-240Z"/>
-  <path fill="#cbd7a8" d="M-240 287Q79 205 426 267T786 268Q1008 215 1680 240V560H-240Z"/>
-  <path fill="#a8bf95" d="M-240 250Q11 203 283 291T701 348Q825 309 1031 283T1680 248V560H-240Z"/>
-  <g fill="#698f79">
-    <use xlink:href="#grove" transform="translate(-103 303) scale(1.55)"/>
-    <use xlink:href="#grove" transform="translate(32 304) scale(1.22)"/>
-    <use xlink:href="#grove" transform="translate(107 317) scale(1.55)"/>
-    <use xlink:href="#grove" transform="translate(1282 348) scale(1.5)"/>
-    <use xlink:href="#grove" transform="translate(1412 310) scale(1.7)"/>
-  </g>
-  <path fill="#799e7b" d="M-240 299Q26 254 171 299L450 390 8 441l-248-23ZM790 408Q1072 368 1396 278L1680 306V560H924Z"/>
-  <path fill="#c0cf9c" d="M-240 438C41 339 238 342 509 374S970 465 1185 402L1680 283V560H-240Z"/>
-  <path fill="#dce0b3" d="M-240 432Q148 344 508 389L105 455ZM546 482Q935 469 1290 392L870 502 575 531Z"/>
-  <g fill="#365e51">
-    <use xlink:href="#grove" transform="translate(-179 380) scale(2.3)"/>
-    <use xlink:href="#fir" transform="translate(83 355) scale(2.6)"/>
-    <use xlink:href="#fir" transform="translate(140 360) scale(1.5)"/>
-    <use xlink:href="#grove" transform="translate(1321 396) scale(2.5)"/>
-    <use xlink:href="#fir" transform="translate(1294 395) scale(1.8)"/>
-  </g>
-  <path fill="#799d70" d="M-240 335Q-22 318 172 360L31 356l267 62-538 93ZM1680 327L1443 349 1189 460l155-34-300 98 636-71Z"/>
-  <path fill="#4d7558" d="M-240 378Q9 377 311 516L12 440 123 490-240 466ZM1680 370Q1491 363 1222 524L1428 455l-131 76 383-41Z"/>
-
+  <!-- Concrete deck, expansion joints and parapets -->
+  <path fill="#e5e3d9" d="M-240 414 600 222H766L1680 470V560H-240Z"/>
+  <path fill="#d1d1c9" d="M-240 433 592 232 8 465l515-129-658 224h-105ZM1680 493 794 251l646 264-452-125 345 170h347Z"/>
+  <path fill="none" stroke="#b9bdb6" stroke-width="2" d="M-240 425 451 495M124 560l478-306M926 560l-61-90 815 62M735 271l386 289M422 400l1258 107"/>
+  <path fill="#839396" d="M-240 382 611 222 606 230-240 474ZM1680 425 760 224 769 236 1680 545Z"/>
+  <path fill="#f6f1de" d="M-240 382 611 222 564 242-240 413ZM1680 425 760 224 827 254 1680 458Z"/>
+  <path fill="#455b61" d="M-240 374 572 223-240 389ZM1680 412 781 224 1680 430ZM-240 457 551 244-240 478ZM1680 528 832 255 1680 551Z"/>
+  <path fill="none" stroke="#42555a" stroke-width="5" d="M8 338v65M138 312v55M1329 346v79M1432 368v98"/>
+  <use xlink:href="#lamp" transform="translate(64 402) scale(.99 1.18)"/>
+  <use xlink:href="#lamp" transform="translate(1392 462) scale(-1.14 1.36)"/>
+  <use xlink:href="#lamp" transform="translate(1620 539) scale(-1.82 1.87)"/>
+  <use xlink:href="#lamp" transform="translate(-138 480) scale(1.4 1.6)"/>
+  <use xlink:href="#lamp" transform="translate(602 246) scale(.29)"/>
+  <use xlink:href="#lamp" transform="translate(760 252) scale(-.32 .29)"/>
   <!-- Tapered asphalt, shoulders and foreshortened centre markings -->
   <g class="narrow">
     <path fill="#323a39" d="M675 221C766 230 604 234 610 255S781 270 714 317C621 382 594 423 601 560H839C712 409 691 397 766 325C829 265 628 276 634 253C638 237 762 228 682 221Z"/>
-    <path fill="none" stroke="#fff9df" stroke-width="3" d="M612 560C606 429 625 385 716 318C783 269 615 276 614 254M826 560C704 408 688 397 763 325C826 265 625 276 631 253"/>
-    <path fill="none" stroke="#ffba39" stroke-width="5" stroke-dasharray="17 10" d="M714 560C640 401 663 398 741 321C804 259 614 279 623 253"/>
+    <path fill="none" stroke="#fff9df" stroke-width="2" d="M612 560C606 429 625 385 716 318C783 269 615 276 614 254M826 560C704 408 688 397 763 325C826 265 625 276 631 253"/>
+    <path fill="none" stroke="#ffba39" stroke-width="3" stroke-dasharray="14 10" d="M714 560C640 401 663 398 741 321C804 259 614 279 623 253"/>
     <use xlink:href="#marker" transform="translate(624 290) scale(.48)"/>
     <use xlink:href="#marker" transform="translate(856 543) scale(1.2)"/>
     <use xlink:href="#chevron" transform="translate(549 472) scale(1.2)"/>
     <use xlink:href="#chevron" transform="translate(574 400) scale(.85)"/>
-    <use xlink:href="#grass" fill="#446b52" x="538" y="537"/>
+    <use xlink:href="#lamp" transform="translate(520 433) scale(.82 .62)"/>
   </g>
   <g class="wide">
     <path fill="#323a39" d="M675 221C766 230 604 234 610 255C615 277 742 277 707 304C663 337 340 383 306 481Q290 528 332 560H864C502 478 415 455 671 374C1031 260 628 276 634 253C638 237 762 228 682 221Z"/>
@@ -101,13 +127,5 @@
     <use xlink:href="#chevron" transform="translate(235 511) scale(1.21)"/>
     <use xlink:href="#chevron" transform="translate(305 456) scale(.85)"/>
     <use xlink:href="#chevron" transform="translate(378 415) scale(.61)"/>
-    <g fill="#446b52">
-      <use xlink:href="#grass" transform="translate(138 484) scale(1.5)"/>
-      <use xlink:href="#grass" transform="translate(187 495)"/>
-      <use xlink:href="#grass" x="585" y="454"/>
-      <use xlink:href="#grass" x="815" y="519"/>
-      <use xlink:href="#grass" transform="translate(1275 520) scale(1.6)"/>
-      <use xlink:href="#grass" transform="translate(1060 540) scale(1.2)"/>
-    </g>
   </g>
 </svg>

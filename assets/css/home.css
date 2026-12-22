@@ -159,13 +159,46 @@ main#content {
   .audio-sign { width: min(94%, 390px); }
   .audio-sign::before, .audio-sign::after { height: clamp(100px, 24vw, 145px); }
   .video-sign { width: min(100%, 470px); }
-  .road-map { grid-template-columns: 1fr; padding-block: 30px; margin: 28px auto; }
-  .road-map > div { padding: 1.4rem 12% 1.4rem 21%; }
-  .road-map > div::before { left: 7%; }
+  /* Each destination keeps its own half of the paper and one torn edge. */
+  .road-map {
+    grid-template-columns: 1fr;
+    width: min(94%, 550px);
+    gap: 14px;
+    margin: 28px auto;
+    filter: drop-shadow(0 3px 2px #41392433);
+  }
+  .road-map::before { content: none; }
+  .road-map > div { padding: 3rem 12% 3rem 21%; }
+  .road-map > div::before { left: 6%; }
+  .road-map > div::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('../img/map.svg') left / 200% 100% no-repeat;
+    clip-path: polygon(0 0,100% 0,98% 18%,99% 23%,97% 32%,99% 43%,98% 47%,100% 58%,97% 65%,99% 79%,98% 88%,100% 100%,0 100%);
+  }
+  .road-map > div:last-child::after {
+    background-position: right;
+    clip-path: polygon(0 0,100% 0,100% 100%,2% 100%,0 88%,1% 79%,0 65%,3% 58%,1% 47%,2% 43%,0 32%,2% 23%,1% 18%);
+  }
 }
 
-/* Leave room for the Spotify play button on narrow screens. */
-@media (max-width: 370px) {
-  .podcast-road { padding-inline: 2%; }
-  .audio-sign { width: 100%; padding-inline: 10px; }
+/* Both players use the same fluid width, including room for Spotify's controls. */
+@media (max-width: 600px) {
+  .podcast-road {
+    gap: 166px;
+    padding: 20px clamp(6px, 50% - 154px, 16px) 28px;
+    background-color: #e5e3d9;
+    background-image: url('../img/road.svg'), linear-gradient(#fdf9ed 50%, #e5e3d9 50%);
+    background-size: 1050px 520px, 100% 100%;
+    background-position: center 111px, center;
+  }
+  .road-sign {
+    width: 100%;
+    max-width: 470px;
+    padding-inline: 10px;
+    font-size: 20px;
+  }
+  .road-sign::before, .road-sign::after { content: none; }
 }
