@@ -63,3 +63,16 @@ def test_footer_uses_the_site_build_year():
     # A literal copyright year went stale across every page in the new year.
     footer = Path("_includes/footer.html").read_text()
     assert "Copyright &copy; {{ site.time | date: '%Y' }}" in footer
+
+
+def test_books_are_reachable_sitewide_and_keep_the_supplied_editions():
+    # Link to the supplied product IDs without copying tracking parameters or search URLs.
+    header = BeautifulSoup(Path("_includes/header.html").read_text(), "html.parser")
+    assert header.select_one("nav a[href$='#books']")["href"] == "{{ '/' | relative_url }}#books"
+    links = HOME.select("#books a")
+    assert [link["href"] for link in links] == [
+        "https://www.amazon.com/dp/B0CT8HZL4K",
+        "https://www.amazon.com/dp/9819826802",
+    ]
+    assert "2024" in links[0].get_text()
+    assert "Coming in 2027" in links[1].get_text()

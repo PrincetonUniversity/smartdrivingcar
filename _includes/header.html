@@ -26,6 +26,7 @@
             <li><a href="{{ '/podcast/audio/' | relative_url }}">Audio</a></li>
           </ul>
         </li>
+  <li><a href="{{ '/' | relative_url }}#books">Books</a></li>
   <li><a href="{{ '/papers/' | relative_url }}">Papers</a></li>
       </ul>
     </nav>
@@ -49,6 +50,13 @@ document.querySelector('#site-header .logo')?.addEventListener('click', e => {
     const expanded = btn.getAttribute('aria-expanded')==='true';
     btn.setAttribute('aria-expanded', String(!expanded));
     menu.classList.toggle('open');
+  });
+  // A same-page jump to Books does not reload the header or dismiss the mobile menu.
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a[href$="#books"]')) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
   });
     function closeSub(){ if(submenu && !submenu.hasAttribute('hidden')){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } }
     function toggleSub(e){ e.preventDefault(); if(!submenu) return; const open = !submenu.hasAttribute('hidden'); if(open){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } else { submenu.removeAttribute('hidden'); subToggle.setAttribute('aria-expanded','true'); submenu.querySelector('a')?.focus(); } }

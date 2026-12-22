@@ -279,3 +279,69 @@ main#content {
     border-bottom: 16px solid var(--paper);
   }
 }
+
+#books {
+  scroll-margin-top: 7rem;
+  margin: 0;
+  padding: clamp(2rem, 4vw, 3rem) 5%;
+  background: var(--paper);
+}
+
+#books:focus-visible {
+  outline: 3px solid var(--sign-green);
+  outline-offset: -3px;
+}
+#books-title, .book-list h3 { text-wrap: balance; }
+
+#books-title {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1080px;
+  margin: auto;
+}
+
+/* Colored spines and a paper edge distinguish the two volumes. */
+.book-list > a {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #ded5bd;
+  border-left: .75rem solid var(--sign-green);
+  border-radius: .4rem .15rem .15rem .4rem;
+  box-shadow: inset 4px 0 #e7e1ce, 0 3px white, 0 4px #d2c8b1;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
+}
+.book-list > a:last-child { border-left-color: var(--route-orange); }
+.book-year {
+  font-size: .85rem;
+  font-weight: 700;
+  color: #934019;
+}
+.book-list h3 {
+  margin: .5rem 0;
+  font: bold clamp(1.4rem, 2vw, 1.7rem)/1.15 Georgia, serif;
+}
+.book-list p { margin: 0 0 1.25rem; }
+.book-link {
+  margin-top: auto;
+  color: var(--sign-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.book-list a:hover .book-link { color: #934019; }
+.book-list a:focus-visible { outline: 3px solid var(--sign-green); outline-offset: 5px; }
+@media (max-width: 760px) {
+  .book-list { grid-template-columns: 1fr; max-width: 550px; }
+}

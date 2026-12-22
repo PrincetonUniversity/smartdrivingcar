@@ -90,6 +90,24 @@ permalink: /
 })();
 </script>
 
+<section id="books" aria-labelledby="books-title" tabindex="-1">
+  <h2 id="books-title">Books by Alain L. Kornhauser and Michael L. Sena</h2>
+  <div class="book-list">
+    <a href="https://www.amazon.com/dp/B0CT8HZL4K">
+      <span class="book-year">Published in 2024</span>
+      <h3>The Real Case for Driverless Mobility</h3>
+      <p>Putting Driverless Vehicles to Use for Those Who Really Need a Ride</p>
+      <span class="book-link">View on Amazon <span aria-hidden="true">↗</span></span>
+    </a>
+    <a href="https://www.amazon.com/dp/9819826802">
+      <span class="book-year">Coming in 2027</span>
+      <h3>Driverless Vehicles</h3>
+      <p>Enabling Mobility to Work for Riders</p>
+      <span class="book-link">View on Amazon <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+</section>
+
 <section id="subscribe" aria-labelledby="subscribe-title">
   <img src="{{ '/assets/img/alain-kornhauser.jpeg' | relative_url }}" alt="Professor Alain Kornhauser" width="120" height="120" />
   <div>
