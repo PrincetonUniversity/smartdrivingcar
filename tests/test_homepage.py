@@ -1,5 +1,6 @@
 """Homepage players and destinations must remain available without a rotating slide."""
 
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -77,3 +78,20 @@ def test_books_are_reachable_sitewide_and_keep_the_supplied_editions():
     ]
     assert "2024" in links[0].get_text()
     assert "Coming in 2027" in links[1].get_text()
+
+
+def test_road_edges_converge_at_the_same_horizon():
+    # Independent curves used to pinch one lane and flare the other around bends.
+    scene = ET.parse("assets/img/road.svg")
+    road = scene.find(".//*[@id='asphalt']")
+    assert road is not None
+    points = road.attrib["d"].translate(str.maketrans("MCLZ", "    ")).split()
+    coords = [tuple(map(float, point.split(","))) for point in points]
+    half = len(coords) // 2
+    left, right = coords[:half], coords[half:][::-1]
+    assert left[0] == right[0]
+    horizon = left[0][1]
+    scale = (right[-1][0] - left[-1][0]) / (left[-1][1] - horizon)
+    for (x1, y1), (x2, y2) in zip(left, right, strict=True):
+        assert y1 == y2
+        assert abs((x2 - x1) - scale * (y1 - horizon)) < 0.1
