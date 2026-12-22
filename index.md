@@ -91,7 +91,7 @@ permalink: /
 </script>
 
 <section id="books" aria-labelledby="books-title" tabindex="-1">
-  <h2 id="books-title">Books by Alain L. Kornhauser and Michael L. Sena</h2>
+  <h2 id="books-title">Books</h2>
   <div class="book-list">
     <a href="https://www.amazon.com/dp/B0CT8HZL4K">
       <span class="book-year">Published in 2024</span>

@@ -94,7 +94,9 @@ def test_compact_header_is_scroll_driven_and_gated():
     block = css.split("@supports (animation-timeline: scroll())", 1)[1]
     offset = int(re.search(r"header#site-header\{top:-(\d+)px\}", block).group(1))
     assert f"animation-range:0px {offset}px" in block
-    assert not re.search(r"\{[^}]*\btop:-", css.split("@supports (animation-timeline: scroll())", 1)[0])
+    assert not re.search(
+        r"\{[^}]*\btop:-", css.split("@supports (animation-timeline: scroll())", 1)[0]
+    )
 
 
 def test_logo_click_rearms_the_intro_for_the_page_it_opens():
@@ -109,3 +111,24 @@ def test_logo_click_rearms_the_intro_for_the_page_it_opens():
     assert f"sessionStorage.removeItem('{gate_key}')" in handler
     for modifier in ("metaKey", "ctrlKey", "shiftKey", "altKey", "e.button !== 0"):
         assert modifier in handler
+
+
+def test_wide_navigation_stays_anchored_above_the_header_edge():
+    # The old translation moved desktop links 20px below a bottom-aligned logo on scroll.
+    css = SITE_CSS.read_text()
+    desktop = css.split("@media (min-width:901px)", 1)[1]
+    assert re.search(r"\.header-bar\s*\{\s*align-items:\s*flex-end", desktop)
+    assert "padding: 18px 0 8px;" in desktop
+    assert "text-underline-offset: .42em;" in css
+    assert not re.search(r"\.primary-nav\s*\{[^}]*animation:\s*sdc-header-nav", css)
+    assert "#site-header .nav-toggle{animation-name:sdc-header-nav}" in css
+
+
+def test_podcasts_hover_controls_the_whole_submenu():
+    # CSS hover alone left the list hidden and the disclosure announced as collapsed.
+    header = HEADER.read_text()
+    assert "group.addEventListener('pointerenter'" in header
+    assert "group.addEventListener('pointerleave'" in header
+    assert "e.pointerType === 'mouse'" in header
+    assert "submenu.hidden = !open" in header
+    assert "subToggle.setAttribute('aria-expanded', String(open))" in header

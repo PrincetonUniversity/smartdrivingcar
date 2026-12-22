@@ -39,9 +39,6 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
   #site-header .nav-toggle{animation:linear both;animation-timeline:scroll(root);animation-range:0px 40px}
   #site-header .logo .sdc-logo{transform-origin:left bottom;animation-name:sdc-header-logo}
   #site-header .nav-toggle{animation-name:sdc-header-nav}
-  @media (min-width:901px){
-    #site-header .primary-nav{animation:sdc-header-nav linear both;animation-timeline:scroll(root);animation-range:0px 40px}
-  }
 }
 @keyframes sdc-header-logo{to{transform:scale(.556)}}
 @keyframes sdc-header-nav{to{transform:translateY(20px)}}
@@ -106,7 +103,7 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
 .primary-nav a:focus-visible{outline:3px solid var(--sign-green);outline-offset:2px}
 .primary-nav li{position:relative}
 .primary-nav li ul.sub{display:none;position:absolute;left:0;top:100%;background:#fff;padding:15px 0;margin:0;list-style:none;border-top:3px solid var(--route-orange);box-shadow:0 2px 5px rgba(0,0,0,.1)}
-.primary-nav li:hover>ul.sub{display:block}
+.primary-nav li ul.sub:not([hidden]){display:block}
 .primary-nav li ul.sub li a{padding:6px 20px;white-space:nowrap}
 .primary-nav li ul.sub li a:hover{background:rgba(0,0,0,.03)}
 #content{padding-top:0px;}
@@ -170,6 +167,16 @@ section:last-of-type{margin-bottom:0}
 .mt-60{margin-top:60px}
 .maxw-400{max-width:400px}
 
+/* Keep the menu anchored to the shrinking logo with room below the
+   underline. The padding keeps the dropdown adjacent to its trigger. */
+@media (min-width:901px) {
+  .header-bar { align-items: flex-end; }
+  #site-header .primary-nav > ul > li > a {
+    line-height: 1.15;
+    padding: 18px 0 8px;
+  }
+}
+
 /* Mobile nav */
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
 .nav-toggle .bar{display:block;width:24px;height:3px;background:var(--sign-green);margin:4px 0;transition:.3s}
@@ -184,12 +191,6 @@ section:last-of-type{margin-bottom:0}
 	.nav-toggle{display:block}
 	.header-bar{gap:20px}
 }
-
-/* Submenu hover accessible fallback */
-.primary-nav li.has-sub > a:focus + .sub,
-.primary-nav li.has-sub:hover > .sub{display:block}
-.primary-nav li ul.sub[hidden]{display:none!important}
-.primary-nav li ul.sub:not([hidden]){display:block}
 
 /* Newsletter archive */
 .archive-issue-list{list-style:none;margin:0 0 60px;padding:0}

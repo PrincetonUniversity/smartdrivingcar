@@ -39,12 +39,12 @@ document.querySelector('#site-header .logo')?.addEventListener('click', e => {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   try { sessionStorage.removeItem('sdc-logo-intro'); } catch (err) { /* Storage blocked: no intro. */ }
 });
-// Mobile nav toggle
+// Primary navigation
 (function(){
   const btn = document.querySelector('.nav-toggle');
   const menu = document.getElementById('primary-menu');
-    const subToggle = document.querySelector('.submenu-toggle');
-    const submenu = document.getElementById('podcasts-sub');
+  const subToggle = document.querySelector('.submenu-toggle');
+  const submenu = document.getElementById('podcasts-sub');
   if(!btn||!menu) return;
   btn.addEventListener('click',()=>{
     const expanded = btn.getAttribute('aria-expanded')==='true';
@@ -58,13 +58,46 @@ document.querySelector('#site-header .logo')?.addEventListener('click', e => {
       btn.setAttribute('aria-expanded', 'false');
     }
   });
-    function closeSub(){ if(submenu && !submenu.hasAttribute('hidden')){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } }
-    function toggleSub(e){ e.preventDefault(); if(!submenu) return; const open = !submenu.hasAttribute('hidden'); if(open){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } else { submenu.removeAttribute('hidden'); subToggle.setAttribute('aria-expanded','true'); submenu.querySelector('a')?.focus(); } }
-    if(subToggle && submenu){
-      subToggle.addEventListener('click',toggleSub);
-      subToggle.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ toggleSub(e); } else if(e.key==='ArrowDown' && submenu.hasAttribute('hidden')){ toggleSub(e); } });
-      submenu.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSub(); subToggle.focus(); } });
-      document.addEventListener('click',e=>{ if(!submenu.contains(e.target) && !subToggle.contains(e.target)){ closeSub(); } }, true);
+  if (!subToggle || !submenu) return;
+  const group = subToggle.closest('.has-sub');
+  let openedByHover = false;
+
+  function setOpen(open, hover = false) {
+    submenu.hidden = !open;
+    subToggle.setAttribute('aria-expanded', String(open));
+    openedByHover = hover;
+  }
+
+  // The parent includes both links, so moving into the dropdown keeps it open.
+  group.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse' && submenu.hidden) setOpen(true, true);
+  });
+  group.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse' && !submenu.contains(document.activeElement)) setOpen(false);
+  });
+  subToggle.addEventListener('click', e => {
+    e.preventDefault();
+    // A mouse click immediately following hover should leave the links available.
+    setOpen(submenu.hidden || openedByHover);
+  });
+  subToggle.addEventListener('keydown', e => {
+    if (['Enter', ' ', 'ArrowDown'].includes(e.key)) {
+      e.preventDefault();
+      setOpen(true);
+      submenu.querySelector('a')?.focus();
     }
+  });
+  group.addEventListener('focusout', e => {
+    if (!group.contains(e.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || submenu.hidden) return;
+    const returnFocus = group.contains(document.activeElement);
+    setOpen(false);
+    if (returnFocus) subToggle.focus();
+  });
+  document.addEventListener('click', e => {
+    if (!group.contains(e.target)) setOpen(false);
+  });
 })();
 </script>
