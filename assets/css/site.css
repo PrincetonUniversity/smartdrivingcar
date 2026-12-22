@@ -84,6 +84,30 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
 .primary-nav li ul.sub li a{padding:6px 20px;white-space:nowrap}
 .primary-nav li ul.sub li a:hover{background:rgba(0,0,0,.03)}
 #content{padding-top:0px;}
+/* Shared by the homepage players and newsletter headings. */
+.road-sign {
+  position: relative;
+  box-sizing: border-box;
+  background: #075542;
+  border: 3px solid #123b31;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 3px #fffbed, 0 4px #123b31;
+  color: #fff;
+}
+
+/* Paired metal supports with a foot at ground level. */
+.road-sign::before, .road-sign::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 7px);
+  width: .64em;
+  height: 2.35em;
+  background: linear-gradient(90deg, #283832 14%, #dbdfcb 14% 38%, #8b9b90 38% 73%, #293c37 73%);
+  border-bottom: 4px solid #293c37;
+}
+.road-sign::before { left: 19%; }
+.road-sign::after { right: 19%; }
+
 /* Buttons */
 .btn{display:inline-block;border:2px solid #fff;color:#fff;padding:.6em 1.4em;border-radius:3px;text-decoration:none;transition:.2s;font-weight:600;background:transparent}
 .btn:hover,.btn:focus{background:#fff;color:#222;text-decoration:none}

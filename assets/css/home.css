@@ -15,16 +15,7 @@ main#content {
   background: #fdf9ed url('../img/road.svg') center / max(100%, min(133.33vw, 1920px)) 100% no-repeat;
 }
 
-.road-sign {
-  position: relative;
-  box-sizing: border-box;
-  padding: 0 18px 18px;
-  background: #075542;
-  border: 3px solid #123b31;
-  border-radius: 18px;
-  box-shadow: inset 0 0 0 3px #fffbed, 0 4px #123b31;
-  color: #fff;
-}
+.road-sign { padding: 0 18px 18px; }
 
 .audio-sign {
   width: 38.5%;
@@ -38,18 +29,6 @@ main#content {
   font-size: clamp(22px, 2.1vw, 30px);
 }
 
-/* Paired metal supports with a foot at ground level. */
-.road-sign::before, .road-sign::after {
-  content: "";
-  position: absolute;
-  top: calc(100% + 7px);
-  width: .64em;
-  height: 2.35em;
-  background: linear-gradient(90deg, #283832 14%, #dbdfcb 14% 38%, #8b9b90 38% 73%, #293c37 73%);
-  border-bottom: 4px solid #293c37;
-}
-.road-sign::before { left: 19%; }
-.road-sign::after { right: 19%; }
 .video-sign::before, .video-sign::after { height: 2.55em; }
 
 .road-sign h2 {
