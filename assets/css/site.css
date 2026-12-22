@@ -39,9 +39,6 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
   #site-header .nav-toggle{animation:linear both;animation-timeline:scroll(root);animation-range:0px 40px}
   #site-header .logo .sdc-logo{transform-origin:left bottom;animation-name:sdc-header-logo}
   #site-header .nav-toggle{animation-name:sdc-header-nav}
-  @media (min-width:901px){
-    #site-header .primary-nav{animation:sdc-header-nav linear both;animation-timeline:scroll(root);animation-range:0px 40px}
-  }
 }
 @keyframes sdc-header-logo{to{transform:scale(.556)}}
 @keyframes sdc-header-nav{to{transform:translateY(20px)}}
@@ -169,6 +166,17 @@ section:last-of-type{margin-bottom:0}
 .items-center{align-items:center}
 .mt-60{margin-top:60px}
 .maxw-400{max-width:400px}
+
+/* The logo scales from its bottom edge. Keep the menu on that same baseline
+   and put the extra click area above the text, clear of the submenu. */
+@media (min-width:901px) {
+  .header-bar { align-items: flex-end; }
+  #site-header .primary-nav > ul > li > a {
+    line-height: 1.15;
+    padding: 26px 0 0;
+    text-underline-offset: .26em;
+  }
+}
 
 /* Mobile nav */
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
