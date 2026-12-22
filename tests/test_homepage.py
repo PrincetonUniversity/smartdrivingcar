@@ -69,6 +69,7 @@ def test_books_are_reachable_sitewide_and_keep_the_supplied_editions():
     # Link to the supplied product IDs without copying tracking parameters or search URLs.
     header = BeautifulSoup(Path("_includes/header.html").read_text(), "html.parser")
     assert header.select_one("nav a[href$='#books']")["href"] == "{{ '/' | relative_url }}#books"
+    assert HOME.select_one("#books h2#books-title").get_text(strip=True) == "Books"
     links = HOME.select("#books a")
     assert [link["href"] for link in links] == [
         "https://www.amazon.com/dp/B0CT8HZL4K",
