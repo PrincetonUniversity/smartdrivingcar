@@ -9,7 +9,7 @@ main#content {
   justify-content: space-between;
   align-items: flex-start;
   box-sizing: border-box;
-  min-height: clamp(500px, 40vw, 560px);
+  min-height: clamp(520px, 40vw, 560px);
   padding-inline: max(5%, (100% - 1120px) / 2);
   margin: 0;
   background: #fdf9ed url('../img/road.svg') center / max(100%, min(133.33vw, 1920px)) 100% no-repeat;

@@ -40,65 +40,65 @@
   </defs>
 
   <path fill="#fdf9ed" d="M-240 0h1920v560H-240z"/>
-  <path fill="#ede9d8" d="M-10 103h38q19-24 43-14 37-50 77 1 21-4 34 10l73 3ZM1010 75l79-3q14-18 40-11 21-31 59-6 38-5 47 14l117 6Zm-747-28 59-3 57 3Z"/>
+  <path fill="#ede9d8" d="M-10 95h38q19-24 43-14 37-50 77 1 21-4 34 10l73 3ZM1080 86l79-3q14-18 40-11 21-31 59-6 38-5 47 14l117 6Zm-747-28 59-3 57 3Z"/>
   <!-- Distant towers leave the road visible at the horizon. -->
-  <use xlink:href="#skyline" transform="translate(534 224) scale(.76 .46)"/>
-  <use xlink:href="#tower" transform="translate(612 221) scale(.39 .46)"/>
-  <use xlink:href="#tower" transform="translate(749 221) scale(-.32 .42)"/>
-  <use xlink:href="#offices" fill="#65858e" transform="translate(580 224) scale(.49 .42)"/>
-  <use xlink:href="#offices" fill="#77959c" transform="translate(795 224) scale(-.56 .37)"/>
+  <use xlink:href="#skyline" transform="translate(555 224) scale(.78 .46)"/>
+  <use xlink:href="#tower" transform="translate(624 221) scale(.37 .46)"/>
+  <use xlink:href="#tower" transform="translate(765 221) scale(-.36 .43)"/>
+  <use xlink:href="#offices" fill="#65858e" transform="translate(588 224) scale(.5 .42)"/>
+  <use xlink:href="#offices" fill="#77959c" transform="translate(807 224) scale(-.52 .39)"/>
   <path fill="#91a8aa" d="M-240 221h1920v205H-240Z"/>
   <use xlink:href="#skyline" transform="translate(-102 277) scale(2 1.25)"/>
-  <use xlink:href="#skyline" transform="translate(1537 292) scale(-2.2 1.13)"/>
+  <use xlink:href="#skyline" transform="translate(1546 281) scale(-2.04 1.17)"/>
 
   <!-- Street fronts and office blocks on either side of the approach -->
-  <use xlink:href="#tower" transform="translate(38 305) scale(1.24 1.06)"/>
-  <use xlink:href="#tower" transform="translate(1390 333) scale(-1.12 1.04)"/>
-  <use xlink:href="#tower" transform="translate(1502 370) scale(1.7 1.53)"/>
+  <use xlink:href="#tower" transform="translate(45 311) scale(1.2 1.06)"/>
+  <use xlink:href="#tower" transform="translate(1393 321) scale(-1.17 1.05)"/>
+  <use xlink:href="#tower" transform="translate(1497 358) scale(1.8 1.45)"/>
   <use xlink:href="#tower" transform="translate(-182 355) scale(1.9 1.4)"/>
   <g fill="#78969d">
     <use xlink:href="#offices" transform="translate(101 340) scale(1.32 1.21)"/>
-    <use xlink:href="#offices" transform="translate(1349 366) scale(-1.34 1.17)"/>
+    <use xlink:href="#offices" transform="translate(1343 347) scale(-1.34 1.15)"/>
     <use xlink:href="#offices" transform="translate(-103 410) scale(1.75 1.5)"/>
-    <use xlink:href="#offices" transform="translate(1502 428) scale(-1.6 1.82)"/>
+    <use xlink:href="#offices" transform="translate(1537 411) scale(-1.68 1.56)"/>
   </g>
   <g fill="#486972">
     <use xlink:href="#offices" transform="translate(-246 427) scale(2.11 1.6)"/>
     <use xlink:href="#offices" transform="translate(40 394) scale(1.6 .96)"/>
     <use xlink:href="#offices" transform="translate(206 352) scale(1.6 .9)"/>
-    <use xlink:href="#offices" transform="translate(1195 382) scale(-1.6 .9)"/>
-    <use xlink:href="#offices" transform="translate(1380 436) scale(-1.6 .92)"/>
+    <use xlink:href="#offices" transform="translate(1230 361) scale(-1.6 .9)"/>
+    <use xlink:href="#offices" transform="translate(1394 403) scale(-1.6 .94)"/>
     <use xlink:href="#offices" transform="translate(1702 450) scale(-2.09 1.5)"/>
   </g>
 
   <!-- Concrete deck, expansion joints and parapets -->
-  <path fill="#e5e3d9" d="M-240 414 600 222H766L1680 470V560H-240Z"/>
-  <path fill="#d1d1c9" d="M-240 433 592 232 8 465l515-129-658 224h-105ZM1680 493 794 251l646 264-452-125 345 170h347Z"/>
-  <path fill="none" stroke="#b9bdb6" stroke-width="2" d="M-240 425 451 495M124 560l478-306M926 560l-61-90 815 62M735 271l386 289M422 400l1258 107"/>
-  <path fill="#839396" d="M-240 382 611 222 606 230-240 474ZM1680 425 760 224 769 236 1680 545Z"/>
-  <path fill="#f6f1de" d="M-240 382 611 222 564 242-240 413ZM1680 425 760 224 827 254 1680 458Z"/>
-  <path fill="#455b61" d="M-240 374 572 223-240 389ZM1680 412 781 224 1680 430ZM-240 457 551 244-240 478ZM1680 528 832 255 1680 551Z"/>
-  <path fill="none" stroke="#42555a" stroke-width="5" d="M8 338v65M138 312v55M1329 346v79M1432 368v98"/>
-  <use xlink:href="#lamp" transform="translate(64 402) scale(.99 1.18)"/>
-  <use xlink:href="#lamp" transform="translate(1392 462) scale(-1.14 1.36)"/>
-  <use xlink:href="#lamp" transform="translate(1620 539) scale(-1.82 1.87)"/>
-  <use xlink:href="#lamp" transform="translate(-138 480) scale(1.4 1.6)"/>
-  <use xlink:href="#lamp" transform="translate(602 246) scale(.29)"/>
-  <use xlink:href="#lamp" transform="translate(760 252) scale(-.32 .29)"/>
+  <path fill="#e5e3d9" d="M-240 446 608 222H770L1680 449V560H-240Z"/>
+  <path fill="#d1d1c9" d="M-240 467 592 232 8 487l536-151-629 224h-155ZM1680 473 794 242l646 251-521-151 604 218h157Z"/>
+  <path fill="none" stroke="#b9bdb6" stroke-width="2" d="M-240 490H1680M244 560 620 267M1196 560 786 267M-240 407H1680"/>
+  <path fill="#839396" d="M-240 403 608 222 606 230-240 510ZM1680 410 770 224 776 232 1680 520Z"/>
+  <path fill="#f6f1de" d="M-240 403 608 222 564 242-240 435ZM1680 410 770 224 827 248 1680 443Z"/>
+  <path fill="#455b61" d="M-240 394 595 222-240 411ZM1680 401 781 224 1680 418ZM-240 492 551 244-240 514ZM1680 502 832 248 1680 524Z"/>
+  <path fill="none" stroke="#42555a" stroke-width="5" d="M8 346v80M122 322v66M1320 334v70M1432 355v86"/>
+  <use xlink:href="#lamp" transform="translate(62 426) scale(1.04 1.25)"/>
+  <use xlink:href="#lamp" transform="translate(1380 434) scale(-1.07 1.24)"/>
+  <use xlink:href="#lamp" transform="translate(1585 503) scale(-1.44 1.64)"/>
+  <use xlink:href="#lamp" transform="translate(-138 492) scale(1.4 1.6)"/>
+  <use xlink:href="#lamp" transform="translate(608 246) scale(.29)"/>
+  <use xlink:href="#lamp" transform="translate(770 249) scale(-.3 .29)"/>
   <!-- Tapered asphalt, shoulders and foreshortened centre markings -->
-  <path fill="#323a39" d="M675 221C766 230 604 234 610 255C615 277 742 277 707 304C663 337 340 383 306 481Q290 528 332 560H864C502 478 415 455 671 374C1031 260 628 276 634 253C638 237 762 228 682 221Z"/>
+  <path fill="#323a39" d="M690 221C772 230 611 234 617 255C622 277 742 277 707 304C663 337 437 388 421 476Q413 526 466 560H942C640 461 532 452 695 374C955 250 635 276 641 253C645 237 768 228 697 221Z"/>
   <g fill="none" stroke="#fff9df">
-    <path stroke-width="5" d="M350 562C204 420 664 351 711 307M826 562C531 491 410 454 652 376"/>
-    <path stroke-width="2" d="M710 308C750 278 615 278 614 254M649 377C988 263 624 278 631 253"/>
+    <path stroke-width="5" d="M486 562C333 425 660 351 711 307M906 562C643 475 525 451 680 377"/>
+    <path stroke-width="2" d="M710 308C750 278 622 278 621 254M678 378C946 252 631 278 638 253"/>
   </g>
-  <path fill="#ffba39" d="M565 560 483 530l-23-1 72 31ZM437 506q-24-18-15-35h-14q-12 20 11 35ZM431 452q11-14 46-29h-12q-33 13-47 29ZM501 411l62-21h-12l-63 21ZM584 382l53-19h-9l-55 19ZM656 356l42-17h-8l-43 17ZM713 332q24-11 32-19h-7l-32 19ZM750 306q6-9-7-14h-6q12 6 7 14ZM732 288l-32-9h-6l32 9ZM688 276l-35-8h-5l35 8ZM644 266l-19-8h-4l18 8ZM624 255l5-5h-3l-5 5ZM636 247l19-6h-4l-18 6Z"/>
-  <use xlink:href="#marker" transform="translate(580 342) scale(.45)"/>
-  <use xlink:href="#marker" transform="translate(655 320) scale(.35)"/>
+  <path fill="#ffba39" d="M704 560 608 526h-23l86 34ZM573 511q-27-18-30-34h-16q3 18 26 34ZM544 458q5-16 28-32h-12q-23 16-30 32ZM586 415l46-28h-11l-48 28ZM650 377l35-22h-9l-37 22ZM698 348l29-17h-8l-30 17ZM737 323q14-10 15-17h-7q-3 8-15 17ZM751 301q-1-7-12-11h-6q11 6 12 11ZM729 286l-29-7h-6l29 7ZM688 276l-29-8h-5l29 8ZM650 266l-19-8h-4l18 8ZM631 255l5-5h-3l-5 5ZM643 247l19-6h-4l-18 6Z"/>
+  <use xlink:href="#marker" transform="translate(610 342) scale(.45)"/>
+  <use xlink:href="#marker" transform="translate(662 318) scale(.35)"/>
   <use xlink:href="#marker" transform="translate(770 350) scale(.5)"/>
-  <use xlink:href="#marker" transform="translate(666 398) scale(.72)"/>
-  <use xlink:href="#marker" transform="translate(580 448)"/>
-  <use xlink:href="#marker" transform="translate(800 514) scale(1.45)"/>
-  <use xlink:href="#chevron" transform="translate(235 511) scale(1.21)"/>
-  <use xlink:href="#chevron" transform="translate(305 456) scale(.85)"/>
-  <use xlink:href="#chevron" transform="translate(378 415) scale(.61)"/>
+  <use xlink:href="#marker" transform="translate(705 398) scale(.72)"/>
+  <use xlink:href="#marker" transform="translate(680 448)"/>
+  <use xlink:href="#marker" transform="translate(807 511) scale(1.35)"/>
+  <use xlink:href="#chevron" transform="translate(335 523) scale(1.21)"/>
+  <use xlink:href="#chevron" transform="translate(394 467) scale(.85)"/>
+  <use xlink:href="#chevron" transform="translate(449 429) scale(.61)"/>
 </svg>
