@@ -5,17 +5,19 @@ layout: default
 {% assign archive_issues = site.newsletters | sort: 'date' | reverse %}
 <article class="email-edition archive-index" aria-labelledby="archive-title">
   <header class="issue-header archive-index-header">
-    <h1 id="archive-title">{{ page.archive_title | default: page.title | escape }}</h1>
-    {% if page.year %}
-    <nav class="email-edition-meta" aria-label="Archive breadcrumbs">
-      <a href="{{ '/newsletter/' | relative_url }}">&larr; All newsletters</a>
-      {% if page.month %}
-      <a href="{{ '/newsletter/' | append: page.year | append: '/' | relative_url }}">{{ page.year }} newsletters</a>
+    <div class="road-sign">
+      <h1 id="archive-title">{{ page.archive_title | default: page.title | escape }}</h1>
+      {% if page.year %}
+      <nav class="email-edition-meta" aria-label="Archive breadcrumbs">
+        <a href="{{ '/newsletter/' | relative_url }}">&larr; All newsletters</a>
+        {% if page.month %}
+        <a href="{{ '/newsletter/' | append: page.year | append: '/' | relative_url }}">{{ page.year }} newsletters</a>
+        {% endif %}
+      </nav>
+      {% else %}
+      <a class="archive-subscription" href="https://kornhauser.princeton.edu/newsletter">Manage subscription</a>
       {% endif %}
-    </nav>
-    {% else %}
-    <a class="archive-subscription" href="https://kornhauser.princeton.edu/newsletter">Manage subscription</a>
-    {% endif %}
+    </div>
   </header>
 
   <div class="archive-layout">

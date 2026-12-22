@@ -6,21 +6,23 @@ layout: default
 {% assign reader_title = page.presentation_title | default: page.display_name | default: page.title %}
 <article class="newsletter-issue email-edition" aria-labelledby="issue-title">
   <header class="issue-header">
-    <div class="email-edition-meta">
-      <a href="{{ '/newsletter/' | relative_url }}">&larr; Newsletter archive</a>
-      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    <div class="road-sign">
+      <div class="email-edition-meta">
+        <a href="{{ '/newsletter/' | relative_url }}">&larr; Newsletter archive</a>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      </div>
+      <h1 id="issue-title">
+        {% if reader_title contains ' - ' %}
+          {% assign issue_number = reader_title | split: ' - ' | first %}
+          {% assign title_prefix = issue_number | append: ' - ' %}
+          <span class="email-issue-number">{{ issue_number | escape }}</span>
+          <span class="visually-hidden">-</span>
+          <span>{{ reader_title | remove_first: title_prefix | escape }}</span>
+        {% else %}
+          {{ reader_title | escape }}
+        {% endif %}
+      </h1>
     </div>
-    <h1 id="issue-title">
-      {% if reader_title contains ' - ' %}
-        {% assign issue_number = reader_title | split: ' - ' | first %}
-        {% assign title_prefix = issue_number | append: ' - ' %}
-        <span class="email-issue-number">{{ issue_number | escape }}</span>
-        <span class="visually-hidden">-</span>
-        <span>{{ reader_title | remove_first: title_prefix | escape }}</span>
-      {% else %}
-        {{ reader_title | escape }}
-      {% endif %}
-    </h1>
   </header>
   <div class="issue-body">
     <div class="newsletter-main">

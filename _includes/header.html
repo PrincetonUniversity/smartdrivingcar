@@ -19,13 +19,14 @@
     <nav class="primary-nav" id="primary-menu" role="navigation" aria-label="Primary">
       <ul>
   <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.permalink == '/' %}aria-current="page"{% endif %}>Welcome</a></li>
-  <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>
+  <li><a href="{{ '/newsletter/' | relative_url }}"{% if page.url == '/newsletter/' %} aria-current="page"{% elsif newsletter_design %} aria-current="location"{% endif %}>Newsletter</a></li>
   <li class="has-sub"><a href="#" class="submenu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="podcasts-sub">Podcasts</a>
             <ul class="sub" id="podcasts-sub" aria-label="Podcasts submenu" hidden>
             <li><a href="{{ '/podcast/video/' | relative_url }}">Video</a></li>
             <li><a href="{{ '/podcast/audio/' | relative_url }}">Audio</a></li>
           </ul>
         </li>
+  <li><a href="{{ '/' | relative_url }}#books">Books</a></li>
   <li><a href="{{ '/papers/' | relative_url }}">Papers</a></li>
       </ul>
     </nav>
@@ -49,6 +50,13 @@ document.querySelector('#site-header .logo')?.addEventListener('click', e => {
     const expanded = btn.getAttribute('aria-expanded')==='true';
     btn.setAttribute('aria-expanded', String(!expanded));
     menu.classList.toggle('open');
+  });
+  // A same-page jump to Books does not reload the header or dismiss the mobile menu.
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a[href$="#books"]')) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
   });
     function closeSub(){ if(submenu && !submenu.hasAttribute('hidden')){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } }
     function toggleSub(e){ e.preventDefault(); if(!submenu) return; const open = !submenu.hasAttribute('hidden'); if(open){ submenu.setAttribute('hidden',''); subToggle.setAttribute('aria-expanded','false'); } else { submenu.removeAttribute('hidden'); subToggle.setAttribute('aria-expanded','true'); submenu.querySelector('a')?.focus(); } }

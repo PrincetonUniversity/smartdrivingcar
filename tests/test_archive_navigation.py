@@ -115,3 +115,15 @@ def test_compiled_archive_guard_rejects_lost_or_misclassified_navigation(tmp_pat
     page.write_text(str(soup))
     with pytest.raises(ValueError, match="[Aa]rchive"):
         check_archive_navigation(tmp_path)
+
+
+def test_road_signs_keep_native_newsletter_titles_and_controls():
+    # Readers must be able to navigate and read titles when the illustration is hidden.
+    archive = template_dom(ARCHIVE_LAYOUT)
+    issue = template_dom(Path("_layouts/newsletter.html"))
+    assert archive.select_one(".road-sign h1#archive-title")
+    assert archive.select_one(".road-sign .archive-subscription[href]")
+    assert issue.select_one(".road-sign h1#issue-title")
+    assert issue.select_one(".road-sign time[datetime]")
+    assert "/newsletter/" in issue.select_one(".road-sign a[href]")["href"]
+    assert issue.select_one(".issue-body .newsletter-main")

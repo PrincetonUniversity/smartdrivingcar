@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 260" preserveAspectRatio="none">
+  <style>
+    @media (max-width: 856px) { .detail { display: none; } }
+  </style>
+  <defs>
+    <path id="paper" d="M4 26 282 3 560 26 838 3 1116 26V257L838 234 560 257 282 234 4 257Z"/>
+    <clipPath id="edge"><use xlink:href="#paper"/></clipPath>
+    <pattern id="blocks" patternUnits="userSpaceOnUse" width="118" height="94" patternTransform="rotate(-25)">
+      <path fill="none" stroke="#dfd9bf" stroke-width="2" d="M1 0v94M0 1h118M38 0v94M70 0v94M0 52h118M70 29h48"/>
+    </pattern>
+    <linearGradient id="crease">
+      <stop stop-color="#796437" stop-opacity=".14"/>
+      <stop offset=".12" stop-color="#796437" stop-opacity=".06"/>
+      <stop offset=".9" stop-color="#796437" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#796437" stop-opacity=".09"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#paper" fill="#fff9e8"/>
+  <g clip-path="url(#edge)">
+    <path fill="url(#blocks)" opacity=".6" d="M0 0h1120v260H0z"/>
+    <path fill="#cedbb9" d="M0 0h140L87 79 0 113ZM0 166l53 18 8 76H0ZM292 0l20 41 93 19 39-60ZM457 263l22-71 63 13 15 58ZM634 0l42 48 60 13L801 0ZM1120 67l-49-17-60 96 31 42 78-29ZM777 260l49-52 89 3 40 49Z"/>
+    <path fill="none" stroke="#acd5d7" stroke-width="15" d="M121-10C90 42 47 24 34 82S0 114-12 119M420 271C440 193 545 219 518 149S654 85 621-6M948 270C1077 198 946 161 1063 107S1094 64 1129 24"/>
+    <g stroke="#e3cba0" stroke-width="5" fill="none">
+      <path d="M-8 68 204 50 304 71 450 14 534 119 734 35 868 48 998-15M25 259l42-86L216-8M142 266l-5-81-43-2L-3 148M235 274l56-68 127 29 117-67 80 9 181 81M690 278l90-83 134 18L1083-8M925 275l103-105 100 47M828-4l60 83 240 10"/>
+    </g>
+    <path fill="#fff9e8" opacity=".72" d="M105 85 241 56 464 84 485 160 387 196 130 173ZM676 93 820 65 963 83 968 168 696 192Z"/>
+    <!-- The alternating faces share a continuous street plan across the folds. -->
+    <path fill="url(#crease)" d="M282 0h278v260H282Z"/>
+    <path fill="url(#crease)" d="M838 0h278v260H838Z"/>
+    <path stroke="#bdb595" stroke-width="2" opacity=".55" d="M282 0v260M560 0v260M838 0v260"/>
+    <path class="detail" d="M84 148Q78 204 179 202T310 210C413 241 439 178 512 186S620 211 644 148" stroke="#cb5723" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 10" fill="none"/>
+  </g>
+  <use xlink:href="#paper" stroke="#aa9e7d" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <g class="detail" transform="translate(1045 100)" stroke="#425443" fill="#fff8e6" stroke-width="2">
+    <circle r="28"/>
+    <path d="M-36 0-6-6 0-40 6-6 36 0 6 6 0 40-6 6Z"/>
+    <path fill="#425443" stroke="none" d="M0 0v-40L-6-6ZM0 0h36L6-6ZM0 0v40l6-34ZM0 0h-36l30 6Z"/>
+  </g>
+</svg>
