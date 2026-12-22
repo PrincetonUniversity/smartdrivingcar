@@ -1,0 +1,171 @@
+/* The road runs to the viewport edges. The other homepage sections keep their containers. */
+main#content {
+  width: 100%;
+  max-width: none;
+}
+
+.podcast-road {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: clamp(500px, 40vw, 560px);
+  padding-inline: max(5%, (100% - 1120px) / 2);
+  margin: 0;
+  background: #fdf9ed url('../img/road.svg') center / max(100%, min(133.33vw, 1920px)) 100% no-repeat;
+}
+
+.road-sign {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 18px 18px;
+  background: #075542;
+  border: 3px solid #123b31;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 3px #fffbed, 0 4px #123b31;
+  color: #fff;
+}
+
+.audio-sign {
+  width: 38.5%;
+  margin-top: clamp(38px, 3.8vw, 55px);
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+.video-sign {
+  width: 44%;
+  margin-top: clamp(85px, 7.1vw, 103px);
+  font-size: clamp(22px, 2.1vw, 30px);
+}
+
+/* Paired metal supports with a foot at ground level. */
+.road-sign::before, .road-sign::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 7px);
+  width: .64em;
+  height: 2.35em;
+  background: linear-gradient(90deg, #283832 14%, #dbdfcb 14% 38%, #8b9b90 38% 73%, #293c37 73%);
+  border-bottom: 4px solid #293c37;
+}
+.road-sign::before { left: 19%; }
+.road-sign::after { right: 19%; }
+.video-sign::before, .video-sign::after { height: 2.55em; }
+
+.road-sign h2 {
+  margin: 0;
+  font-size: inherit;
+}
+
+.road-sign a {
+  display: flex;
+  align-items: center;
+  gap: .46em;
+  padding: .46em .18em;
+  color: inherit;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.road-sign svg { width: 1.1em; }
+.road-sign a::after, .road-map a::after {
+  content: "";
+  width: .8em;
+  height: .8em;
+  margin-left: auto;
+  background: currentColor;
+  clip-path: polygon(8% 0,100% 0,100% 92%,82% 92%,82% 31%,12% 100%,0 88%,69% 18%,8% 18%);
+}
+.road-sign iframe {
+  display: block;
+  border: 0;
+  border-radius: 10px;
+  width: 100%;
+}
+.audio-sign iframe { height: 152px; }
+.video-sign iframe { aspect-ratio: 16 / 9; height: auto; }
+
+.road-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: min(92%, 1120px);
+  min-height: 260px;
+  margin: 34px auto 60px;
+  color: #203a32;
+}
+
+.road-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../img/map.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 2px #41392426);
+}
+
+.road-map > div {
+  position: relative;
+  padding: 3rem 6% 3rem 23%;
+}
+.road-map > div::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: calc(50% - 36px);
+  width: 10%;
+  height: 60px;
+  background: url('../img/pin.svg') center / contain no-repeat;
+}
+
+.road-map h2 {
+  font-size: clamp(21px, 1.9vw, 27px);
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  margin: 0;
+}
+.road-map a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 2px;
+}
+.road-map a::after {
+  display: inline-block;
+  width: .64em;
+  height: .64em;
+  margin-left: .4em;
+  margin-right: -1.04em;
+}
+.road-map p {
+  margin: .6em 0 0;
+  font-weight: 600;
+}
+.road-map a:hover { color: #9d370d; }
+.road-sign a:hover { text-decoration: underline; }
+.road-sign a:focus-visible, .road-map a:focus-visible { outline: 3px solid currentColor; }
+
+@media (max-width: 930px) {
+  .podcast-road {
+    flex-direction: column;
+    align-items: center;
+    gap: 208px;
+    padding: 28px max(4%, (100% - 690px) / 2) 84px;
+    background-size: 1200px calc(100% - 45px);
+    background-position: center bottom;
+  }
+  .road-sign { padding: 0 14px 14px; margin: 0; }
+  .audio-sign { width: min(94%, 390px); }
+  .audio-sign::before, .audio-sign::after { height: clamp(100px, 24vw, 145px); }
+  .video-sign { width: min(100%, 470px); }
+  .road-map { grid-template-columns: 1fr; padding-block: 30px; margin: 28px auto; }
+  .road-map > div { padding: 1.4rem 12% 1.4rem 21%; }
+  .road-map > div::before { left: 7%; }
+}
+
+/* Leave room for the Spotify play button on narrow screens. */
+@media (max-width: 370px) {
+  .podcast-road { padding-inline: 2%; }
+  .audio-sign { width: 100%; padding-inline: 10px; }
+}
