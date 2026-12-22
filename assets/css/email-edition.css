@@ -7,9 +7,9 @@ main#content > .email-edition > .issue-header {
 }
 
 main#content > .email-edition {
-  --issue-ink: #203a32;
+  --issue-ink: var(--ink);
   --issue-muted: #4b615c;
-  --issue-link: #075542;
+  --issue-link: var(--sign-green);
   --issue-accent: #ad4218;
   --issue-rule: #d7dfd9;
   --issue-serif: Georgia, "Times New Roman", serif;
@@ -423,9 +423,21 @@ main#content > .email-edition > .issue-body,
   .email-edition .road-sign { width: min(52%, 25rem); }
 }
 
+@media (max-width: 930px) {
+  main#content > .email-edition > .issue-header {
+    padding: 24px 4% 4px;
+    background: none;
+  }
+  .email-edition .road-sign {
+    margin: 0 auto;
+    width: min(100%, 550px);
+    padding: 1.2rem;
+  }
+  .email-edition .road-sign::before,
+  .email-edition .road-sign::after { content: none; }
+}
+
 @media (max-width: 900px) {
-  main#content > .email-edition > .issue-header { background-position: 75% 34%; }
-  .email-edition .road-sign { width: min(56%, 25rem); }
   .archive-index .archive-layout {
     gap: 1.5rem;
     grid-template-areas: "browse" "issues";
@@ -459,20 +471,6 @@ main#content > .email-edition > .issue-body,
   .archive-index .archive-issue-list a {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  main#content > .email-edition > .issue-header {
-    padding: 1.25rem 4% 8.5rem;
-    background-size: 900px 300px;
-    background-position: center bottom -90px;
-  }
-
-  .email-edition .road-sign {
-    width: 100%;
-    padding: 1.2rem;
-  }
-
-  .email-edition .road-sign::before,
-  .email-edition .road-sign::after { content: none; }
 
   .email-edition .road-sign h1 { font-size: clamp(1.4rem, 6.8vw, 2rem); }
 }

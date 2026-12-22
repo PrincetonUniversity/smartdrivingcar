@@ -72,7 +72,7 @@ main#content {
   width: min(92%, 1120px);
   min-height: 260px;
   margin: 34px auto 60px;
-  color: #203a32;
+  color: var(--ink);
 }
 
 .road-map::before {
@@ -129,15 +129,21 @@ main#content {
   .podcast-road {
     flex-direction: column;
     align-items: center;
-    gap: 208px;
-    padding: 28px max(4%, (100% - 690px) / 2) 84px;
-    background-size: 1200px calc(100% - 45px);
-    background-position: center bottom;
+    gap: 24px;
+    padding: 24px clamp(6px, 50% - 154px, 16px) 4px;
+    min-height: 0;
+    background: none;
   }
-  .road-sign { padding: 0 14px 14px; margin: 0; }
-  .audio-sign { width: min(94%, 390px); }
-  .audio-sign::before, .audio-sign::after { height: clamp(100px, 24vw, 145px); }
-  .video-sign { width: min(100%, 470px); }
+
+  .road-sign {
+    width: 100%;
+    max-width: 550px;
+    padding: 0 clamp(10px, 4vw - 3px, 18px) 14px;
+    margin: 0;
+    font-size: clamp(20px, 4vw, 24px);
+  }
+  .road-sign::before, .road-sign::after { content: none; }
+
   /* Each destination keeps its own half of the paper and one torn edge. */
   .road-map {
     grid-template-columns: 1fr;
@@ -163,21 +169,113 @@ main#content {
   }
 }
 
-/* Both players use the same fluid width, including room for Spotify's controls. */
-@media (max-width: 600px) {
-  .podcast-road {
-    gap: 166px;
-    padding: 20px clamp(6px, 50% - 154px, 16px) 28px;
-    background-color: #e5e3d9;
-    background-image: url('../img/road.svg'), linear-gradient(#fdf9ed 50%, #e5e3d9 50%);
-    background-size: 1050px 520px, 100% 100%;
-    background-position: center 111px, center;
+#assistant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(90%, 1020px);
+  margin: 0 auto clamp(2rem, 5vw, 4rem);
+}
+
+#assistant p {
+  position: relative;
+  margin: 0;
+  padding: 1.2em 1.6em;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+#assistant p::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 14px) 100% auto auto;
+  border-block: 14px solid transparent;
+  border-right: 22px solid var(--paper);
+}
+
+#assistant strong {
+  display: block;
+  color: var(--sign-green);
+  font-size: 1.38em;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.voice-shapes { width: min(30%, 280px); flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .voice-shapes.waiting { opacity: 0; }
+  .voice-shapes.pop > g {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: voice-pop .45s ease-out backwards;
   }
-  .road-sign {
-    width: 100%;
-    max-width: 470px;
-    padding-inline: 10px;
-    font-size: 20px;
+  .voice-shapes.pop > g:nth-child(2) { animation-delay: .12s; }
+  .voice-shapes.pop > g:nth-child(3) { animation-delay: .24s; }
+}
+@keyframes voice-pop {
+  from { transform: scale(.35); opacity: 0; }
+  65% { transform: scale(1.08); opacity: 1; }
+  to { transform: scale(1); }
+}
+
+#subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem 5%;
+  background: var(--sign-green);
+  color: white;
+}
+#subscribe img {
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+}
+#subscribe h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -.03em;
+}
+#subscribe p { margin: .4rem 0 0; }
+.subscription-links {
+  display: grid;
+  justify-items: center;
+  margin-left: 3vw;
+  gap: .8rem;
+  font-weight: 600;
+  font-size: .925rem;
+  text-align: center;
+}
+.subscription-links a { color: white; text-underline-offset: .2em; }
+.subscription-links a:first-child {
+  padding: .7rem 1.25rem;
+  border-radius: .5rem;
+  background: var(--road-yellow);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+.subscription-links a:hover { text-decoration: underline; }
+.subscription-links a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+@media (max-width: 930px) {
+  #subscribe { flex-direction: column; text-align: center; gap: 1.25rem; }
+  #subscribe img { width: 96px; height: 96px; }
+  .subscription-links { margin-left: 0; }
+}
+
+@media (max-width: 660px) {
+  #assistant { flex-direction: column; gap: 16px; text-align: center; }
+  .voice-shapes { width: min(65%, 220px); }
+  #assistant p { padding: 1.1rem; }
+  #assistant p::before {
+    inset: auto auto 100% calc(50% - 14px);
+    border: 14px solid transparent;
+    border-top: 0;
+    border-bottom: 16px solid var(--paper);
   }
-  .road-sign::before, .road-sign::after { content: none; }
 }
