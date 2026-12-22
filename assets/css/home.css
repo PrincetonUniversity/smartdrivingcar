@@ -2,31 +2,34 @@
 main#content {
   width: 100%;
   max-width: none;
+  container-type: inline-size;
 }
 
+/* Keep the 1120px sign layout centered on the same portion of the SVG.
+   The container query below measures the space left after any scrollbar. */
 .podcast-road {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   box-sizing: border-box;
-  min-height: clamp(520px, 40vw, 560px);
-  padding-inline: max(5%, (100% - 1120px) / 2);
+  min-height: 560px;
+  padding-inline: calc((100% - 1120px) / 2);
   margin: 0;
-  background: #fdf9ed url('../img/road.svg') center / max(100%, min(133.33vw, 1920px)) 100% no-repeat;
+  background: #fdf9ed url('../img/road.svg') center / 1920px 560px no-repeat;
 }
 
 .road-sign { padding: 0 18px 18px; }
 
 .audio-sign {
   width: 38.5%;
-  margin-top: clamp(38px, 3.8vw, 55px);
-  font-size: clamp(20px, 1.8vw, 26px);
+  margin-top: 55px;
+  font-size: 26px;
 }
 
 .video-sign {
   width: 44%;
-  margin-top: clamp(85px, 7.1vw, 103px);
-  font-size: clamp(22px, 2.1vw, 30px);
+  margin-top: 103px;
+  font-size: 30px;
 }
 
 .video-sign::before, .video-sign::after { height: 2.55em; }
@@ -125,7 +128,7 @@ main#content {
 .road-sign a:hover { text-decoration: underline; }
 .road-sign a:focus-visible, .road-map a:focus-visible { outline: 3px solid currentColor; }
 
-@media (max-width: 930px) {
+@container (width < 1120px) {
   .podcast-road {
     flex-direction: column;
     align-items: center;

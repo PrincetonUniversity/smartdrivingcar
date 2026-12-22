@@ -31,10 +31,25 @@ def test_map_destinations_follow_the_players_without_a_slider():
     ]
 
 
+def test_desktop_signs_and_road_crop_together_until_the_signs_no_longer_fit():
+    # Scaling the picture, post heights or margins independently moves signs into the road.
+    for sheet, span in (("home", 1120), ("email-edition", 1080)):
+        css = Path(f"assets/css/{sheet}.css").read_text()
+        desktop, mobile = css.split(f"@container (width < {span}px)", 1)
+        assert "container-type: inline-size;" in desktop
+        assert f"padding-inline: calc((100% - {span}px) / 2);" in desktop
+        background = next(line for line in desktop.splitlines() if "road.svg" in line)
+        assert "center" in background and "/ 1920px " in background
+        for rule in desktop.split("}"):
+            if any(name in rule for name in (".road-sign", ".audio-sign", ".video-sign")):
+                assert "vw" not in rule
+        assert "background: none;" in mobile
+
+
 def test_stacked_players_share_a_plain_background_without_posts():
     # A separate 370px override shrank the audio sign by 34px on a 1px viewport change.
     css = Path("assets/css/home.css").read_text()
-    phone = css.split("@media (max-width: 930px)", 1)[1]
+    phone = css.split("@container (width < 1120px)", 1)[1]
     assert "background: none" in phone and "road.svg" not in phone
     assert ".road-sign {" in phone and "width: 100%" in phone
     assert ".road-sign::before, .road-sign::after { content: none; }" in phone
