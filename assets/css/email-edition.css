@@ -1,64 +1,80 @@
-.email-edition-page {
-  background: #f5f3ee;
-}
-
-main#content > .email-edition {
-  --issue-ink: #202a32;
-  --issue-muted: #52616e;
-  --issue-link: #1b5777;
-  --issue-accent: #963d28;
-  --issue-rule: #e3e1d9;
-  --issue-serif: Georgia, "Times New Roman", serif;
-  box-sizing: border-box;
-  max-width: 52rem;
-  margin: clamp(1rem, 4vw, 3.5rem) auto;
-  padding: clamp(1.25rem, 5vw, 3.75rem);
-  border: 1px solid var(--issue-rule);
-  border-top: 4px solid var(--issue-accent);
-  border-radius: .375rem;
-  background: #fff;
-  color: var(--issue-ink);
-}
-
-main#content > .email-edition > .issue-header,
-main#content > .email-edition > .issue-body {
+/* Use the same street scene as the homepage, with a shorter crop for reading. */
+.email-edition-page main#content,
+main#content > .email-edition,
+main#content > .email-edition > .issue-header {
+  width: 100%;
   max-width: none;
 }
 
-main#content > .email-edition > .issue-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: clamp(1.25rem, 4vw, 2rem);
-  border-color: var(--issue-rule);
+main#content > .email-edition {
+  --issue-ink: #203a32;
+  --issue-muted: #4b615c;
+  --issue-link: #075542;
+  --issue-accent: #ad4218;
+  --issue-rule: #d7dfd9;
+  --issue-serif: Georgia, "Times New Roman", serif;
+  padding: 0 0 4rem;
+  color: var(--issue-ink);
+  overflow-wrap: anywhere;
 }
+
+main#content > .email-edition > .issue-header {
+  box-sizing: border-box;
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  padding: 2rem max(5%, (100% - 1080px) / 2) 4.5rem;
+  background: #fdf9ed url('../img/road.svg') center 34% / max(100%, 1250px) max(100%, 360px) no-repeat;
+  border: none;
+}
+
+.email-edition .road-sign {
+  width: min(43%, 27rem);
+  margin-left: auto;
+  padding: 1.4rem 1.8rem;
+}
+.email-edition .road-sign::before,
+.email-edition .road-sign::after { height: 3rem; }
+
+.email-edition .road-sign a {
+  color: inherit;
+  text-underline-offset: .24em;
+  font-weight: 600;
+}
+.email-edition .road-sign a:focus-visible { outline-color: #fff; }
+.email-edition .road-sign a:hover { color: #ffcf6a; }
 
 .email-edition-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .4rem 1rem;
-  color: var(--issue-muted);
   font-size: .875rem;
 }
 
-.email-edition-meta a,
-.email-edition .issue-pagination a {
-  color: var(--issue-link);
-  font-weight: 700;
+.email-edition .road-sign h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
 }
 
 .email-edition #issue-title {
-  margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
-  font: 700 clamp(2.5rem, 6vw, 4.5rem)/1.05 var(--issue-serif);
-  letter-spacing: -.035em;
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid #ffffff70;
 }
 
 .email-issue-number {
   display: block;
-  margin-bottom: .55rem;
-  color: var(--issue-accent);
-  font: 700 .875rem/1.4 "Open Sans", Arial, sans-serif;
-  letter-spacing: .1em;
-  font-variant-numeric: tabular-nums;
+  color: #ffcf6a;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  margin-bottom: .25rem;
+}
+
+main#content > .email-edition > .issue-body,
+.email-edition .issue-pagination {
+  width: min(90%, 46rem);
+  margin-inline: auto;
 }
 
 .email-edition .email-newsletter {
@@ -78,13 +94,13 @@ main#content > .email-edition > .issue-header {
 
 .email-edition-contents {
   margin-bottom: 1rem;
-  border: 1px solid #dbe3e8;
-  border-radius: .375rem;
-  background: #f3f7f8;
+  border: 1px solid #d4c9ae;
+  background: linear-gradient(#fff9e8d9, #fff9e8d9), url('../img/map.svg') center / cover;
 }
 
 .email-edition-contents summary {
-  padding: .85rem 1rem;
+  padding: 1rem 1.25rem 1rem 3rem;
+  background: url('../img/pin.svg') 1rem center / 1.25rem auto no-repeat;
   color: var(--issue-ink);
   cursor: pointer;
   font-weight: 700;
@@ -170,15 +186,15 @@ main#content > .email-edition > .issue-header {
 .email-edition .email-podcast-group {
   margin: 1.75rem 0;
   padding: clamp(.85rem, 3vw, 1.35rem);
-  border: 1px solid #dbe3e8;
+  border: 1px solid var(--issue-rule);
   border-radius: .375rem;
-  background: #f7f9fa;
+  background: #f0f6f1;
 }
 
 .email-edition .email-podcast-group h2.newsletter-article-title {
   margin: 1rem 0 .65rem;
   padding-top: .9rem;
-  border-top: 1px solid #dbe3e8;
+  border-top: 1px solid var(--issue-rule);
   font-size: clamp(1.2rem, 2.5vw, 1.45rem);
 }
 
@@ -234,9 +250,12 @@ main#content > .email-edition > .issue-header {
 }
 
 .email-edition .issue-pagination a {
-  padding: .75rem .9rem;
-  border: 1px solid var(--issue-rule);
-  border-radius: .375rem;
+  padding: 1rem 1.25rem;
+  color: var(--issue-link);
+  font-weight: 700;
+  background: #eef5ef;
+  border-bottom: 3px solid var(--issue-link);
+  text-underline-offset: .2em;
 }
 
 .email-edition .issue-pagination a span {
@@ -251,52 +270,24 @@ main#content > .email-edition > .issue-header {
   text-align: right;
 }
 
-main#content > .archive-index {
-  width: 100%;
-  max-width: 66rem;
-  overflow-wrap: anywhere;
-}
-
-main#content > .archive-index > .archive-index-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  width: 100%;
-  border-bottom: 1px solid var(--issue-rule);
-}
-
-.archive-index h1,
-.archive-index h2 {
-  font-family: var(--issue-serif);
-  line-height: 1.15;
-}
-
-.archive-index h1 {
-  margin: 0;
-  font-size: clamp(2.35rem, 4.7vw, 3.5rem);
-  letter-spacing: -.035em;
-}
-
+.archive-index .road-sign .email-edition-meta,
 .archive-index .archive-subscription {
-  padding: .6rem .8rem;
-  border: 1px solid var(--issue-rule);
-  border-radius: .375rem;
-  color: var(--issue-link);
-  font-size: .875rem;
-  font-weight: 700;
-  text-decoration: none;
+  margin-top: 1rem;
+  font-size: .9rem;
 }
-
-.archive-index .archive-subscription:hover,
-.archive-index .archive-subscription:focus-visible {
-  background: #f3f7f8;
-  text-decoration: underline;
-}
+.archive-index .archive-subscription { display: inline-block; }
 
 .archive-index .archive-layout {
+  width: min(90%, 1080px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) 18rem;
   grid-template-areas: "issues browse";
+}
+
+.archive-index h2 {
+  margin: 0 0 1rem;
+  font-size: 1.65rem;
+  letter-spacing: -.025em;
 }
 
 .archive-index .archive-issues {
@@ -305,6 +296,7 @@ main#content > .archive-index > .archive-index-header {
 
 .archive-index .archive-sidebar {
   grid-area: browse;
+  filter: drop-shadow(0 3px 2px #41392430);
 }
 
 .archive-index .archive-issue-list {
@@ -322,13 +314,14 @@ main#content > .archive-index > .archive-index-header {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: .25rem 1rem;
-  padding: .75rem .5rem;
+  position: relative;
+  padding: 1rem .5rem 1rem 2rem;
   color: var(--issue-link);
 }
 
 .archive-index .archive-issue-list a:hover,
 .archive-index .archive-issue-list a:focus-visible {
-  background: #f3f7f8;
+  background: #f1f6f3;
   text-decoration: none;
 }
 
@@ -337,8 +330,39 @@ main#content > .archive-index > .archive-index-header {
   text-decoration: underline;
 }
 
+.archive-index .archive-issue-list li:not(:last-child) a::after {
+  content: "";
+  position: absolute;
+  left: .46rem;
+  top: 2.65rem;
+  bottom: -1.1rem;
+  border-left: 2px dashed #b1c4bb;
+}
+
+.archive-index .archive-issue-list a::before {
+  content: "";
+  position: absolute;
+  left: .2rem;
+  top: 1.45rem;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #77958b;
+}
+.archive-index .archive-issue-list li:first-child a::before {
+  inset: 1rem auto auto 0;
+  width: 1.15rem;
+  height: 1.55rem;
+  border-radius: 0;
+  box-shadow: none;
+  background: url('../img/pin.svg') center / contain no-repeat;
+}
+
 .archive-issue-title {
-  font: 700 1.125rem/1.35 var(--issue-serif);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
 }
 
 .archive-issue-date {
@@ -347,10 +371,9 @@ main#content > .archive-index > .archive-index-header {
 }
 
 .archive-index .archive-navigation {
-  padding: 1rem;
-  border: 1px solid #dbe3e8;
-  border-radius: .375rem;
-  background: #f3f7f8;
+  padding: 2.35rem 1.25rem;
+  background: linear-gradient(#fff9e89e, #fff9e89e), url('../img/map.svg') left / 200% 100% no-repeat;
+  clip-path: polygon(0 1.25rem,50% 0,100% 1.25rem,100% 100%,50% calc(100% - 1.25rem),0 100%);
 }
 
 .archive-index .archive-navigation h2 {
@@ -362,7 +385,7 @@ main#content > .archive-index > .archive-index-header {
 .archive-index .archive-navigation h2:not(:first-child) {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #dbe3e8;
+  border-top: 1px solid var(--issue-rule);
 }
 
 .archive-index .archive-link-list {
@@ -382,6 +405,7 @@ main#content > .archive-index > .archive-index-header {
 .archive-index .archive-link-list a {
   display: block;
   padding: .4rem .25rem;
+  font-weight: 700;
   border-radius: .25rem;
   color: var(--issue-link);
   font-size: .875rem;
@@ -391,11 +415,19 @@ main#content > .archive-index > .archive-index-header {
 .archive-index .archive-link-list a:hover,
 .archive-index .archive-link-list a:focus-visible,
 .archive-index .archive-link-list a[aria-current="page"] {
-  background: #fff;
+  background: var(--issue-link);
+  color: #fff;
+}
+
+@media (max-width: 1050px) {
+  .email-edition .road-sign { width: min(52%, 25rem); }
 }
 
 @media (max-width: 900px) {
+  main#content > .email-edition > .issue-header { background-position: 75% 34%; }
+  .email-edition .road-sign { width: min(56%, 25rem); }
   .archive-index .archive-layout {
+    gap: 1.5rem;
     grid-template-areas: "browse" "issues";
     grid-template-columns: minmax(0, 1fr);
   }
@@ -428,15 +460,35 @@ main#content > .archive-index > .archive-index-header {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .archive-index h1 {
-    font-size: clamp(1.75rem, 8.7vw, 2.4rem);
+  main#content > .email-edition > .issue-header {
+    padding: 1.25rem 4% 8.5rem;
+    background-size: 900px 300px;
+    background-position: center bottom -90px;
   }
+
+  .email-edition .road-sign {
+    width: 100%;
+    padding: 1.2rem;
+  }
+
+  .email-edition .road-sign::before,
+  .email-edition .road-sign::after { content: none; }
+
+  .email-edition .road-sign h1 { font-size: clamp(1.4rem, 6.8vw, 2rem); }
 }
 
 @media print {
-  .email-edition-page {
-    background: #fff;
+  main#content > .email-edition > .issue-header,
+  .email-edition .road-sign {
+    color: #000;
+    width: 100%;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: none;
   }
+  .email-edition .road-sign::before, .email-edition .road-sign::after { content: none; }
+  .email-issue-number { color: inherit; }
 
   main#content > .email-edition {
     max-width: none;
