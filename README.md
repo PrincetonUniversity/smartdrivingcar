@@ -65,6 +65,12 @@ docker run --rm -it -p 4040:4000 -v "$(pwd)":/site smartdrivingcar-site
 
 Visit: http://localhost:4040/
 
+### Header logo checks
+
+The header logo is drawn inline from `_includes/logo.svg`; `assets/img/smart-driving-cars.svg` renders the same include. Its car intro plays on the first page of a browser session and again after a plain click on the logo. To see it again, click the logo, open a private window, or run `sessionStorage.removeItem('sdc-logo-intro')` in the console and reload. Systems set to reduce motion never play it.
+
+When checking header behavior in a browser, navigate between local pages such as `/newsletter/`. `/papers/` redirects to an external site, so a script can no longer read the page after it loads.
+
 ## Deployment (GitHub Pages)
 
 This site uses GitHub Actions for deployment instead of the default GitHub Pages build.

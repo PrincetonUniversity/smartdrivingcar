@@ -32,6 +32,12 @@
   </div>
 </header>
 <script>
+// Clicking the logo replays the car intro on the page it opens (reduced motion still skips it).
+// Modified clicks open another tab, so they leave this tab's state alone.
+document.querySelector('#site-header .logo')?.addEventListener('click', e => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  try { sessionStorage.removeItem('sdc-logo-intro'); } catch (err) { /* Storage blocked: no intro. */ }
+});
 // Mobile nav toggle
 (function(){
   const btn = document.querySelector('.nav-toggle');

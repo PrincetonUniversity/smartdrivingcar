@@ -95,3 +95,17 @@ def test_compact_header_is_scroll_driven_and_gated():
     offset = int(re.search(r"header#site-header\{top:-(\d+)px\}", block).group(1))
     assert f"animation-range:0px {offset}px" in block
     assert not re.search(r"\{[^}]*\btop:-", css.split("@supports (animation-timeline: scroll())", 1)[0])
+
+
+def test_logo_click_rearms_the_intro_for_the_page_it_opens():
+    # Clicking the logo should replay the car on the home page it opens. The intro gate skips
+    # it once the session key is set, so a plain click must clear that same key. Modified clicks
+    # open another tab and must leave this tab alone. A browser walk-through of this flow ran
+    # once by hand; CI has no browser.
+    header = HEADER.read_text()
+    gate_key = re.search(r"sessionStorage\.setItem\('([\w-]+)'", header).group(1)
+    handler = header.split("querySelector('#site-header .logo')", 1)[1].split("});", 1)[0]
+    assert "addEventListener('click'" in handler
+    assert f"sessionStorage.removeItem('{gate_key}')" in handler
+    for modifier in ("metaKey", "ctrlKey", "shiftKey", "altKey", "e.button !== 0"):
+        assert modifier in handler
