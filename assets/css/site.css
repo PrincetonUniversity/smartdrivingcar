@@ -18,7 +18,23 @@ body{font-family:'Open Sans',Arial,sans-serif;margin:0;color:#666;line-height:1.
 .skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:10px 14px;background:#000;color:#fff;z-index:1000;border-radius:4px;text-decoration:none}
 .container{width:80%;max-width:1080px;margin:0 auto}
 header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0;z-index:50}
-#site-header .logo .sdc-logo{height:70px;width:auto;aspect-ratio:366.6/225.8;display:block}
+#site-header .logo .sdc-logo{height:90px;width:auto;aspect-ratio:366.6/225.8;display:block}
+
+/* Compact header on scroll. The header keeps its full 103px in the page flow, so content never
+   jumps; sticking at top:-40px lets its top 40px slide away while the logo shrinks to fit the
+   63px that stay visible. Browsers without scroll-driven animations keep the full header. */
+@supports (animation-timeline: scroll()) {
+  header#site-header{top:-40px}
+  #site-header .logo .sdc-logo,
+  #site-header .nav-toggle{animation:linear both;animation-timeline:scroll(root);animation-range:0px 40px}
+  #site-header .logo .sdc-logo{transform-origin:left bottom;animation-name:sdc-header-logo}
+  #site-header .nav-toggle{animation-name:sdc-header-nav}
+  @media (min-width:901px){
+    #site-header .primary-nav{animation:sdc-header-nav linear both;animation-timeline:scroll(root);animation-range:0px 40px}
+  }
+}
+@keyframes sdc-header-logo{to{transform:scale(.556)}}
+@keyframes sdc-header-nav{to{transform:translateY(20px)}}
 
 /* Logo intro: the car races in from the left, brakes hard and stops beside CARS.
    Only runs when the header script adds .logo-intro (first page of a visit, motion allowed). */
@@ -57,7 +73,7 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
   100%{opacity:0;transform:translate(-22px,-14px) scale(2.6)}
 }
 @media (prefers-reduced-motion:reduce){.logo-intro .sdc-logo *{animation:none!important}}
-.header-bar{display:flex;align-items:center;justify-content:space-between;gap:40px; padding: 1em 0 1em 0;}
+.header-bar{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:6px 0}
 .primary-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:32px;align-items:center}
 .primary-nav a{text-decoration:none;color:rgba(0,0,0,.7);font-weight:600;padding:20px 0;display:block}
 .primary-nav a:hover,.primary-nav a:focus{opacity:.7}

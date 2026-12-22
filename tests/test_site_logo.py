@@ -71,6 +71,27 @@ def test_intro_plays_once_and_respects_reduced_motion():
     assert "prefers-reduced-motion: reduce" in header
     assert "sessionStorage" in header
     css = SITE_CSS.read_text()
-    animated = re.findall(r"^([^{\n]*)\{[^}]*animation:sdc-", css, re.M)
+    animated = re.findall(r"^([^{\n]*)\{[^}]*animation:sdc-(?:drive|pitch|skid|puff)\b", css, re.M)
     assert animated and all(sel.lstrip().startswith(".logo-intro") for sel in animated)
     assert re.search(r"prefers-reduced-motion:\s*reduce\)\{\.logo-intro[^}]*animation:none", css)
+
+
+def test_bigger_logo_keeps_the_header_height():
+    # Content below the sticky header must not move down: logo plus padding stays at 102px,
+    # the 70px logo plus 16px padding it replaced.
+    css = SITE_CSS.read_text()
+    logo = re.search(r"#site-header \.logo \.sdc-logo\{height:(\d+)px", css)
+    pad = re.search(r"\.header-bar\{[^}]*padding:(\d+)px 0", css)
+    assert logo and pad
+    assert int(logo.group(1)) + 2 * int(pad.group(1)) == 70 + 2 * 16
+
+
+def test_compact_header_is_scroll_driven_and_gated():
+    # Shrinking via a class toggle would change the header's height in the page flow and make
+    # content jump. The compact header must use a negative sticky top inside a feature check,
+    # so browsers without scroll-driven animations keep the full, uncropped header.
+    css = SITE_CSS.read_text()
+    block = css.split("@supports (animation-timeline: scroll())", 1)[1]
+    offset = int(re.search(r"header#site-header\{top:-(\d+)px\}", block).group(1))
+    assert f"animation-range:0px {offset}px" in block
+    assert not re.search(r"\{[^}]*\btop:-", css.split("@supports (animation-timeline: scroll())", 1)[0])
