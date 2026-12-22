@@ -1,7 +1,17 @@
 <header id="site-header" class="site-header">
   <div class="container header-bar">
+    <script>
+    // Play the logo's car intro on the first page of a visit only, and never for reduced motion.
+    // Runs before the logo is parsed so the car never flashes at rest first.
+    try {
+      if (!sessionStorage.getItem('sdc-logo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('logo-intro');
+        sessionStorage.setItem('sdc-logo-intro', '1');
+      }
+    } catch (e) { /* Storage blocked: show the logo at rest. */ }
+    </script>
     <a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-      <img src="{{ '/assets/img/smart-driving-cars.svg' | relative_url }}" alt="{{ site.title }} logo" />
+      {% include logo.svg %}
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation">
       <span class="bar"></span><span class="bar"></span><span class="bar"></span>
