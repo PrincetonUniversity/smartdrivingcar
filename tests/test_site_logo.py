@@ -1,32 +1,76 @@
-"""The site header shows the vector logo, so it stays sharp on high-density screens."""
+"""The header logo is an inline vector drawing whose car intro never disturbs the resting logo."""
 
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from bs4 import BeautifulSoup
-
 HEADER = Path("_includes/header.html")
+LOGO = Path("_includes/logo.svg")
+LOGO_ASSET = Path("assets/img/smart-driving-cars.svg")
+SITE_CSS = Path("assets/css/site.css")
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 
-def header_logo_path():
-    img = BeautifulSoup(HEADER.read_text(), "html.parser").select_one("#site-header .logo img")
-    assert img is not None, "The header lost its logo image"
-    assert img.get("alt"), "The logo needs alt text for screen readers"
-    src = img["src"]
-    return Path(src.split("'")[1].lstrip("/"))
+def logo_root():
+    return ET.parse(LOGO).getroot()
 
 
-def test_header_uses_existing_vector_logo():
-    # The old 384x230 PNG blurred when scaled on Retina displays.
-    path = header_logo_path()
-    assert path.suffix == ".svg"
-    assert path.is_file(), f"{path} is referenced by the header but missing"
+def test_header_inlines_the_vector_logo():
+    # The old 384x230 PNG blurred on Retina screens, and an <img> cannot be animated from the page.
+    header = HEADER.read_text()
+    assert "{% include logo.svg %}" in header
+    assert "<img" not in header.split('class="logo"')[1].split("</a>")[0]
+
+
+def test_standalone_logo_file_renders_the_same_drawing():
+    # External links to the SVG file must keep working, from the same single source.
+    assert LOGO_ASSET.read_text().rstrip().endswith("{% include logo.svg %}")
 
 
 def test_logo_svg_scales_and_is_labelled():
-    root = ET.parse(header_logo_path()).getroot()
+    root = logo_root()
     # Without a viewBox the browser cannot scale the drawing to the CSS height.
     assert len(root.get("viewBox", "").split()) == 4
     assert root.get("role") == "img"
     assert root.findtext(f"{SVG_NS}title") == "Smart Driving Cars"
+
+
+def test_inline_logo_ids_cannot_collide_with_page_ids():
+    # The logo is inlined into every page, so generic ids like "title" would clash with content.
+    ids = [el.get("id") for el in logo_root().iter() if el.get("id")]
+    assert ids and all(i.startswith("sdc-") for i in ids)
+    assert len(ids) == len(set(ids))
+
+
+def test_intro_effects_are_hidden_at_rest():
+    # Smoke and skid marks must not show when the intro is skipped or the SVG file is opened alone.
+    effects = [
+        el for el in logo_root().iter() if re.search(r"\bsdc-(puff|skid)\b", el.get("class", ""))
+    ]
+    assert len(effects) >= 4
+    assert all(el.get("opacity") == "0" for el in effects)
+
+
+def test_car_road_clip_exists():
+    # Without the clip, the moving car's outline shows through the gaps in "CARS".
+    root = logo_root()
+    clip_ids = {el.get("id") for el in root.iter(f"{SVG_NS}clipPath")}
+    used = {
+        m.group(1)
+        for el in root.iter()
+        if (m := re.fullmatch(r"url\(#([\w-]+)\)", el.get("clip-path", "")))
+    }
+    assert used and used <= clip_ids
+
+
+def test_intro_plays_once_and_respects_reduced_motion():
+    header = HEADER.read_text()
+    script_at = header.index("logo-intro")
+    # The class must be set before the logo is parsed, or the car flashes at rest first.
+    assert script_at < header.index("{% include logo.svg %}")
+    assert "prefers-reduced-motion: reduce" in header
+    assert "sessionStorage" in header
+    css = SITE_CSS.read_text()
+    animated = re.findall(r"^([^{\n]*)\{[^}]*animation:sdc-", css, re.M)
+    assert animated and all(sel.lstrip().startswith(".logo-intro") for sel in animated)
+    assert re.search(r"prefers-reduced-motion:\s*reduce\)\{\.logo-intro[^}]*animation:none", css)

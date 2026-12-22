@@ -18,7 +18,45 @@ body{font-family:'Open Sans',Arial,sans-serif;margin:0;color:#666;line-height:1.
 .skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:10px 14px;background:#000;color:#fff;z-index:1000;border-radius:4px;text-decoration:none}
 .container{width:80%;max-width:1080px;margin:0 auto}
 header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0;z-index:50}
-#site-header .logo img{max-height:70px;width:auto;display:block}
+#site-header .logo .sdc-logo{height:70px;width:auto;aspect-ratio:366.6/225.8;display:block}
+
+/* Logo intro: the car races in from the left, brakes hard and stops beside CARS.
+   Only runs when the header script adds .logo-intro (first page of a visit, motion allowed). */
+.logo-intro .sdc-car{animation:sdc-drive 1.8s .2s both}
+.logo-intro .sdc-car-pitch{transform-box:fill-box;transform-origin:75% 100%;animation:sdc-pitch 1.8s .2s both}
+.logo-intro .sdc-skid{stroke-dasharray:48 48;animation:sdc-skid 3.2s .2s both}
+.logo-intro .sdc-puff{transform-box:fill-box;transform-origin:center;animation:sdc-puff 1.5s both}
+.logo-intro .sdc-puff-1,.logo-intro .sdc-puff-4{animation-delay:1s}
+.logo-intro .sdc-puff-2,.logo-intro .sdc-puff-5{animation-delay:1.12s}
+.logo-intro .sdc-puff-3,.logo-intro .sdc-puff-6{animation-delay:1.24s}
+@keyframes sdc-drive{
+  0%{transform:translateX(-260px);animation-timing-function:linear}
+  36%{transform:translateX(-70px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  62%{transform:translateX(5px);animation-timing-function:ease-in-out}
+  78%{transform:translateX(-1.5px)}
+  100%{transform:translateX(0)}
+}
+@keyframes sdc-pitch{
+  0%,34%{transform:rotate(0)}
+  46%{transform:rotate(2.2deg)}
+  62%{transform:rotate(2.8deg)}
+  74%{transform:rotate(-1deg)}
+  86%{transform:rotate(.4deg)}
+  100%{transform:rotate(0)}
+}
+@keyframes sdc-skid{
+  0%,21%{opacity:0;stroke-dashoffset:48}
+  23%{opacity:.5}
+  37%{stroke-dashoffset:0;opacity:.5}
+  65%{opacity:.35}
+  100%{opacity:0;stroke-dashoffset:0}
+}
+@keyframes sdc-puff{
+  0%{opacity:0;transform:translate(0,0) scale(.3)}
+  20%{opacity:.9;transform:translate(-3px,-2px) scale(1)}
+  100%{opacity:0;transform:translate(-22px,-14px) scale(2.6)}
+}
+@media (prefers-reduced-motion:reduce){.logo-intro .sdc-logo *{animation:none!important}}
 .header-bar{display:flex;align-items:center;justify-content:space-between;gap:40px; padding: 1em 0 1em 0;}
 .primary-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:32px;align-items:center}
 .primary-nav a{text-decoration:none;color:rgba(0,0,0,.7);font-weight:600;padding:20px 0;display:block}
