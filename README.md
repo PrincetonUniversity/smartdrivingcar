@@ -153,11 +153,11 @@ For LaTeX, add this BibTeX entry to your `.bib` file.
 
 If your template does not provide `\url`, load it with `\usepackage{url}`. Then cite the newsletter with `\cite{smartdrivingcars}`. Set `year` to the year you read the newsletter.
 
-To cite one issue, use the issue's title, date, and page address. For example:
+The entry above cites the site as a whole, so it names both authors. Prof. Kornhauser writes each issue, so a citation of one issue names only him. Use the issue's title, date, and page address. For example:
 
 ```bibtex
 @misc{smartdrivingcars-10-01,
-  author       = {Kornhauser, Alain and Bino, Michael},
+  author       = {Kornhauser, Alain},
   title        = {10.01 - Happy 2022},
   year         = {2022},
   month        = jan,

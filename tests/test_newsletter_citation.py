@@ -54,3 +54,16 @@ def test_readme_citation_matches_site_citation():
     year = re.search(r"year\s+= \{(\d{4})\}", entry.group(1)).group(1)
     site_entry = render_citation(year).select_one("pre code").get_text()
     assert entry.group(1) == site_entry
+
+
+def test_single_issue_citations_credit_only_the_newsletter_author():
+    # Prof. Kornhauser writes each issue; Michael Bino is credited only for
+    # the site as a whole, so issue citations must not list both authors.
+    readme = README.read_text()
+    issue_entry = re.search(r"```bibtex\n(@misc\{smartdrivingcars-[^,]+,.*?\n\})\n```", readme, re.S)
+    assert issue_entry, "README must carry a single-issue BibTeX example"
+    assert "author       = {Kornhauser, Alain}," in issue_entry.group(1)
+    assert "Bino" not in issue_entry.group(1)
+
+    note = render_citation().select("details.archive-citation p")[-1].get_text()
+    assert "Alain Kornhauser" in note and "Bino" not in note
