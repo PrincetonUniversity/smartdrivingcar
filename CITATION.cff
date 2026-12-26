@@ -1,0 +1,17 @@
+# Citation for the site as a whole. GitHub shows it under "Cite this repository".
+# Single issues credit only Prof. Kornhauser; see README.md.
+cff-version: 1.2.0
+message: "To cite the SmartDrivingCars Newsletter site as a whole, please use this citation."
+type: software
+title: "SmartDrivingCars Newsletter"
+abstract: "Website and archive of the SmartDrivingCars Newsletter, published since 2013."
+authors:
+  - family-names: Kornhauser
+    given-names: Alain
+    affiliation: Princeton University
+  - family-names: Bino
+    given-names: Michael
+    affiliation: Princeton University
+url: "https://smartdrivingcar.com/newsletter/"
+repository-code: "https://github.com/PrincetonUniversity/smartdrivingcar"
+license: MIT
