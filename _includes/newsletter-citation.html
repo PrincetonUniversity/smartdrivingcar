@@ -1,21 +1,23 @@
 {% comment %}
-  Collapsed citation note for the newsletter archive sidebar. Keep the
-  wording and BibTeX in step with "Citing the SmartDrivingCars Newsletter"
-  in README.md. The brace variables and raw tag keep Liquid from reading BibTeX braces.
+  Collapsed citation note for the newsletter archive sidebar. It credits
+  only Prof. Kornhauser, who writes the newsletter; the repository citation
+  (CITATION.cff and README.md) credits both authors for the site. Keep the
+  other fields in step with "Citing the SmartDrivingCars Newsletter" in
+  README.md. The brace variables and raw tag keep Liquid from reading BibTeX braces.
 {% endcomment %}
 {% assign citation_year = site.time | date: '%Y' %}
 {% assign brace_open = '{' %}
 {% assign brace_close = '}' %}
 <details class="archive-citation">
   <summary>Cite this newsletter</summary>
-  <p>Alain Kornhauser and Michael Bino. <cite>SmartDrivingCars Newsletter</cite>. Princeton University, 2013&ndash;present. https://smartdrivingcar.com/newsletter/</p>
+  <p>Alain Kornhauser. <cite>SmartDrivingCars Newsletter</cite>. Princeton University, 2013&ndash;present. https://smartdrivingcar.com/newsletter/</p>
   <p>BibTeX:</p>
   <pre><code>@misc{smartdrivingcars,
-  author       = {Kornhauser, Alain and Bino, Michael},
+  author       = {Kornhauser, Alain},
   title        = {{ brace_open }}{% raw %}{SmartDrivingCars} Newsletter}{% endraw %},
   year         = {{ brace_open }}{{ citation_year }}{{ brace_close }},
   howpublished = {Princeton University, \url{https://smartdrivingcar.com/newsletter/}},
   note         = {Published since 2013}
 }</code></pre>
-  <p>To cite one issue, name Alain Kornhauser as the author and give the issue's title, date and page address.</p>
+  <p>To cite one issue, give its title, date and page address.</p>
 </details>

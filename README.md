@@ -45,6 +45,7 @@ smartdrivingcar/
 │   ├── build.yml            # Build and deploy to GitHub Pages
 │   ├── process-newsletters.yml # Auto-process emails in inbox
 │   └── receive-newsletter.yml  # Receive from Azure pipeline
+├── CITATION.cff             # Repository citation (both authors)
 ├── index.md                 # Homepage
 ├── subscribe.md             # Newsletter subscription page
 └── podcast/                 # Podcast content
@@ -135,7 +136,9 @@ Newsletter processing can be configured via environment variables or `config/new
 
 ## Citing the SmartDrivingCars Newsletter
 
-To list the newsletter in a publication, you can use this citation.
+### The site as a whole
+
+To cite the site and its newsletter archive as a whole, credit both authors. GitHub shows this citation under **Cite this repository**, from [`CITATION.cff`](CITATION.cff).
 
 > Alain Kornhauser and Michael Bino. *SmartDrivingCars Newsletter*. Princeton University, 2013–present. <https://smartdrivingcar.com/newsletter/>
 
@@ -151,9 +154,13 @@ For LaTeX, add this BibTeX entry to your `.bib` file.
 }
 ```
 
-If your template does not provide `\url`, load it with `\usepackage{url}`. Then cite the newsletter with `\cite{smartdrivingcars}`. Set `year` to the year you read the newsletter.
+If your template does not provide `\url`, load it with `\usepackage{url}`. Then cite the site with `\cite{smartdrivingcars}`. Set `year` to the year you read it.
 
-The entry above cites the site as a whole, so it names both authors. Prof. Kornhauser writes each issue, so a citation of one issue names only him. Use the issue's title, date, and page address. For example:
+### The newsletter and single issues
+
+Prof. Kornhauser writes the newsletter, so a citation of its content names only him. The [newsletter archive](https://smartdrivingcar.com/newsletter/) shows this citation under **Cite this newsletter**. It is the entry above with `author = {Kornhauser, Alain}`, and its year updates with each site build.
+
+To cite one issue, use the issue's title, date, and page address. For example:
 
 ```bibtex
 @misc{smartdrivingcars-10-01,
@@ -166,7 +173,7 @@ The entry above cites the site as a whole, so it names both authors. Prof. Kornh
 }
 ```
 
-The [newsletter archive](https://smartdrivingcar.com/newsletter/) shows the same citation under **Cite this newsletter**. Its year updates with each site build. Keep `_includes/newsletter-citation.html` and this section in step; `tests/test_newsletter_citation.py` checks that they match.
+Keep `CITATION.cff`, `_includes/newsletter-citation.html` and this section in step. `tests/test_newsletter_citation.py` checks that they match.
 
 ## Modes & Makefile
 
