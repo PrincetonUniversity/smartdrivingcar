@@ -12,6 +12,7 @@ smartdrivingcar/
 ├── _config_prod.yml         # Production overrides
 ├── _includes/
 │   ├── header.html          # Site header and navigation
+│   ├── newsletter-citation.html # Archive "Cite this newsletter" note
 │   └── footer.html          # Site footer
 ├── _layouts/
 │   ├── default.html         # Base page layout
@@ -131,6 +132,41 @@ The script extracts nested `message/rfc822` attachments from wrapper emails and 
 ### Configuration
 
 Newsletter processing can be configured via environment variables or `config/newsletter_config.yml`. See `SHARED_TASK_NOTES.md` for details.
+
+## Citing the SmartDrivingCars Newsletter
+
+To list the newsletter in a publication, you can use this citation.
+
+> Alain Kornhauser and Michael Bino. *SmartDrivingCars Newsletter*. Princeton University, 2013–present. <https://smartdrivingcar.com/newsletter/>
+
+For LaTeX, add this BibTeX entry to your `.bib` file.
+
+```bibtex
+@misc{smartdrivingcars,
+  author       = {Kornhauser, Alain and Bino, Michael},
+  title        = {{SmartDrivingCars} Newsletter},
+  year         = {2026},
+  howpublished = {Princeton University, \url{https://smartdrivingcar.com/newsletter/}},
+  note         = {Published since 2013}
+}
+```
+
+If your template does not provide `\url`, load it with `\usepackage{url}`. Then cite the newsletter with `\cite{smartdrivingcars}`. Set `year` to the year you read the newsletter.
+
+To cite one issue, use the issue's title, date, and page address. For example:
+
+```bibtex
+@misc{smartdrivingcars-10-01,
+  author       = {Kornhauser, Alain and Bino, Michael},
+  title        = {10.01 - Happy 2022},
+  year         = {2022},
+  month        = jan,
+  howpublished = {{SmartDrivingCars} Newsletter, Princeton University, \url{https://smartdrivingcar.com/10.01-Happy_2022-010822/}},
+  note         = {Issue dated January 9, 2022}
+}
+```
+
+The [newsletter archive](https://smartdrivingcar.com/newsletter/) shows the same citation under **Cite this newsletter**. Its year updates with each site build. Keep `_includes/newsletter-citation.html` and this section in step; `tests/test_newsletter_citation.py` checks that they match.
 
 ## Modes & Makefile
 

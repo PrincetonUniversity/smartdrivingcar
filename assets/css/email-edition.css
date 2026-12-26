@@ -422,6 +422,43 @@ main#content > .email-edition > .issue-body,
   color: #fff;
 }
 
+/* Citation help stays folded under the map so it does not compete with browsing. */
+.archive-index .archive-citation {
+  margin-top: 1rem;
+  padding: 0 1.25rem;
+  color: var(--issue-muted);
+  font-size: .8125rem;
+}
+
+.archive-index .archive-citation summary {
+  cursor: pointer;
+  color: var(--issue-muted);
+  font-weight: 600;
+}
+
+.archive-index .archive-citation summary:hover,
+.archive-index .archive-citation summary:focus-visible {
+  color: var(--issue-link);
+}
+
+.archive-index .archive-citation p {
+  margin: .6rem 0;
+  line-height: 1.45;
+}
+
+.archive-index .archive-citation pre {
+  margin: .5rem 0;
+  padding: .6rem;
+  overflow-x: auto;
+  background: #fff9e8;
+  border: 1px solid var(--issue-rule);
+  border-radius: .25rem;
+  font-size: .75rem;
+  line-height: 1.4;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
 @container (width < 1080px) {
   main#content > .email-edition > .issue-header {
     padding: 24px 4% 4px;
