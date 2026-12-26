@@ -82,8 +82,10 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
 @media (prefers-reduced-motion:reduce){.logo-intro .sdc-logo *{animation:none!important}}
 .header-bar{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:6px 0}
 .primary-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:32px;align-items:center}
-.primary-nav a{text-decoration:none;color:var(--sign-green);font-weight:700;padding:20px 0;display:block}
-.primary-nav a:hover,.primary-nav a:focus-visible,.primary-nav a[aria-current] {
+.primary-nav a{text-decoration:none;color:#000;font-weight:700;padding:20px 0;display:block}
+/* Hover and the current page share one orange underline. The Podcasts toggle never takes it:
+   its dropdown already draws an orange rule directly beneath it, which made a double line. */
+.primary-nav a:not(.submenu-toggle):hover,.primary-nav a:not(.submenu-toggle):focus-visible,.primary-nav a[aria-current] {
   text-decoration: underline;
   text-decoration-color: var(--route-orange);
   text-decoration-thickness: 3px;
@@ -100,12 +102,11 @@ header#site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.1);positi
   transform: rotate(45deg);
 }
 .primary-nav .submenu-toggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: 0; }
-.primary-nav a:focus-visible{outline:3px solid var(--sign-green);outline-offset:2px}
+.primary-nav a:focus-visible{outline:2px solid #000;outline-offset:3px}
 .primary-nav li{position:relative}
 .primary-nav li ul.sub{display:none;position:absolute;left:0;top:100%;background:#fff;padding:15px 0;margin:0;list-style:none;border-top:3px solid var(--route-orange);box-shadow:0 2px 5px rgba(0,0,0,.1)}
 .primary-nav li ul.sub:not([hidden]){display:block}
 .primary-nav li ul.sub li a{padding:6px 20px;white-space:nowrap}
-.primary-nav li ul.sub li a:hover{background:rgba(0,0,0,.03)}
 #content{padding-top:0px;}
 /* Shared by the homepage players and newsletter headings. */
 .road-sign {
@@ -179,15 +180,24 @@ section:last-of-type{margin-bottom:0}
 
 /* Mobile nav */
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.nav-toggle .bar{display:block;width:24px;height:3px;background:var(--sign-green);margin:4px 0;transition:.3s}
+.nav-toggle .bar{display:block;width:24px;height:3px;background:#000;margin:4px 0;transition:.3s}
 .primary-nav{display:flex}
 .primary-nav.open{display:flex}
 
+/* Narrow screens: the menu opens as a full-width panel under the header. Items run down the
+   left edge in line with the logo, each a full-width tap target, and the Podcasts links sit
+   indented in the flow instead of floating over Books and Papers. */
 @media (max-width:900px){
-	.primary-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:10px 30px;display:none;border-bottom:1px solid #eee}
-	.primary-nav.open{display:flex}
-	.primary-nav ul{flex-direction:column;gap:10px;width:100%}
-	.primary-nav a{padding:10px 0}
+	.primary-nav{position:absolute;top:100%;left:0;right:0;display:none;background:#fff;border-top:1px solid rgba(0,0,0,.08);box-shadow:0 12px 24px rgba(0,0,0,.12);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
+	.primary-nav.open{display:block}
+	.primary-nav > ul{display:block;width:80%;margin:0 auto;padding:4px 0 12px}
+	.primary-nav > ul > li{border-bottom:1px solid rgba(0,0,0,.08)}
+	.primary-nav > ul > li:last-child{border-bottom:0}
+	.primary-nav a{padding:13px 0;font-size:1.05rem}
+	.primary-nav .submenu-toggle{display:flex;align-items:center;justify-content:space-between}
+	.primary-nav li ul.sub{position:static;box-shadow:none;border-top:0;border-left:2px solid rgba(0,0,0,.12);padding:0 0 8px 16px;margin:0 0 8px}
+	.primary-nav li ul.sub li a{padding:9px 0;font-weight:600}
+	.primary-nav a[aria-current],.primary-nav a:not(.submenu-toggle):hover{text-underline-offset:.3em}
 	.nav-toggle{display:block}
 	.header-bar{gap:20px}
 }
